@@ -6,24 +6,15 @@ hide_table_of_contents: true
 
 import TableKeyFiveToFiveDemo from '@site/src/components/CipherDemo/TableKeyFiveToFiveDemo';
 import { TableKeyFiveToFiveCipher } from 'kidscipher';
+import TableWithKeyCipherTool from '@site/src/components/CipherTool/TableWithKeyCipherTool';
 
 export const rowKeys = ['1', '2', '3', '4', '5'];
 export const colKeys = ['H', 'O', 'M', 'E', 'R'];
-export const alphabet = 'ABCDEFGHIJKLMNOPRSTUVWXYZ'.split('');
 export const cipher = new TableKeyFiveToFiveCipher(rowKeys, colKeys);
 export const exampleInput = 'HELLO WORLD';
 export const exampleEncoded = cipher.encode(exampleInput);
 export const exampleDecoded = cipher.decode(exampleEncoded);
 
-export const buildTable = (alphabet, rowKeys, colKeys) => {
-  const table = [];
-  for (let i = 0; i < colKeys.length; i++) {
-    table.push(alphabet.slice(i * rowKeys.length, (i + 1) * rowKeys.length));
-  }
-  return table;
-}
-
-export const table = buildTable(alphabet, rowKeys, colKeys);
 
 # Table 5x5 with key
 
@@ -32,28 +23,7 @@ The **Table 5x5 with key** is a substitution cipher that uses a grid to encode l
 Limitation the cipher uses a 25-letter alphabet and excludes the letter `Q`.
 
 <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
-  <table style={{ borderCollapse: 'collapse', textAlign: 'center', fontSize: '1.1rem' }}>
-    <thead>
-    <tr>
-      <th style={{ padding: '0.75rem' }}></th>
-      {rowKeys.map((rk) => {
-        return <th key={rk} style={{ border: '1px solid #ccc', padding: '0.75rem', fontWeight: 'bold' }}>{rk}</th>
-      })}
-    </tr>
-    </thead>
-    <tbody>
-    {colKeys.map((ck, rowIndex) => {
-      return (
-        <tr key={ck}>
-          <th style={{ border: '1px solid #ccc', padding: '0.75rem', fontWeight: 'bold' }}>{ck}</th>
-          {table[rowIndex].map((letter, colIndex) => {
-            return <td key={colIndex} style={{ border: '1px solid #ccc', padding: '0.75rem' }}>{letter}</td>
-          })}
-        </tr>
-      )
-    })}
-    </tbody>
-  </table>
+  <TableWithKeyCipherTool />
 </div>
 
 ## Encoding
