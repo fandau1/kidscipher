@@ -69,9 +69,15 @@ class ChessCipher extends Substitution2DCipher {
 
     for (let row = 0; row < height; row++) {
       encodeAlphabet2D[row] = [];
-      for (let col = 0; col < width; col++) {
-        const index = (row * width + col) % ChessCipher.BASE_ALPHABET.length; // repeat alphabet
-        encodeAlphabet2D[row][col] = ChessCipher.BASE_ALPHABET[index];
+    }
+
+    let index = 0;
+    for (let col = width - 1; col >= 0; col--) {
+      for (let row = 0; row < height; row++) {
+        // OLD index calculation
+        // const index = (row * width + col) % ChessCipher.BASE_ALPHABET.length; // repeat alphabet
+        encodeAlphabet2D[row][col] = ChessCipher.BASE_ALPHABET[index % ChessCipher.BASE_ALPHABET.length];
+        index++;
       }
     }
 
