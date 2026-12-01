@@ -41,7 +41,8 @@ The font allows you to render encoded text as graphical symbols (necesary only f
   - ✅ Shift Cipher
     - ✅ Shift Alphabet
     - ✅ ABCD Shift 3-rotor
-    - ❌ Atbash
+    - ✅ Atbash
+    - ✅ Affine
   - ✅ MorseCode
   - ✅ Poland Cross (need font)
   - ✅ Hebrew Cross (need font)

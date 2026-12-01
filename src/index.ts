@@ -15,10 +15,13 @@ export { default as DifferentCrossCipher } from './cipher/cross/DifferentCrossCi
 export { default as FractionCipher } from './cipher/fraction/FractionCipher';
 export { default as ChineseCipher } from './cipher/chinese/ChineseCipher';
 
+export { default as ShiftCipher } from './cipher/shift/ShiftCipher';
 export { default as ShiftAlphabetCipher } from './cipher/shift/ShiftAlphabetCipher';
 export { default as ShiftRotorABCDCipher } from './cipher/shift/ShiftRotorABCDCipher';
+export { default as AtbashCipher } from './cipher/shift/AtbashCipher';
 
 export { default as Substitution2DCipher } from './cipher/substitution/Substitution2DCipher';
+export { default as AffineCipher } from './cipher/substitution/AffineCipher';
 export { default as TableKeyFiveToFiveCipher } from './cipher/table/TableKeyFiveToFiveCipher';
 export { default as ChessCipher } from './cipher/table/ChessCipher';
 export { default as PlayfairCipher } from './cipher/table/PlayfairCipher';

@@ -6,6 +6,7 @@ import Link from '@docusaurus/Link';
 import styles from '../css/index.module.css';
 import BaseCipherDemo from '../components/CipherDemo/base/BaseCipherDemo';
 import {
+  AffineCipher,
   ChineseCipher,
   FractionCipher,
   MobileCipher,
@@ -38,13 +39,19 @@ const DEMO_CIPHERS = [
     icon: '',
     cipher: new ShiftAlphabetCipher(3),
   },
+  {
+    id: 'affine',
+    name: 'Affine',
+    icon: '',
+    cipher: new AffineCipher(5, 8),
+  },
   { id: 'chinese', name: 'Chinese', icon: '', cipher: new ChineseCipher() },
   { id: 'mobile', name: 'Mobile', icon: '', cipher: new MobileCipher() },
 ];
-const CODE_EXAMPLE = `import { ShiftCipher, MorseCodeCipher } from 'kidscipher';
+const CODE_EXAMPLE = `import { ShiftAlphabetCipher, MorseCodeCipher } from 'kidscipher';
 
 // Caesar Cipher with shift of 3
-const caesar = new ShiftCipher(3);
+const caesar = new ShiftAlphabetCipher(3);
 const encoded = caesar.encode('Hello World');
 console.log(encoded); // "Khoor Zruog"
 

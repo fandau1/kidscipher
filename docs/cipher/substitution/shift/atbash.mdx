@@ -1,0 +1,55 @@
+---
+title: Atbash
+sidebar_position: 2
+hide_table_of_contents: true
+---
+
+import { AtbashCipher } from 'kidscipher';
+import AtbashDemo from '@site/src/components/CipherDemo/AtbashDemo';
+
+export const cipher = new AtbashCipher();
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Atbash
+
+The **Atbash cipher** is one of the oldest substitution ciphers: it swaps each letter with its mirror image in the alphabet. `A` becomes `Z`, `B` becomes `Y`, `C` becomes `X`, and so on. Because the alphabet is simply reversed, the very same rule both encodes and decodes a message.
+
+```text
+Plain:  A B C D E F G H I J K L M
+Cipher: Z Y X W V U T S R Q P O N
+Plain:  N O P Q R S T U V W X Y Z
+Cipher: M L K J I H G F E D C B A
+```
+
+Only letters take part in the cipher. **Spaces are kept, punctuation is dropped**, and letters are not case sensitive.
+
+## Encoding
+
+1. Take each letter of the message.
+2. Replace it with the letter in the same position counted from the end of the alphabet.
+
+Example: `HELLO WORLD`
+
+- **H** → <code>{cipher.encode('H')}</code>
+- **E** → <code>{cipher.encode('E')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **O** → <code>{cipher.encode('O')}</code>
+
+## Decoding
+
+Decoding uses exactly the same mapping, because Atbash is its own inverse: applying it twice returns the original text.
+
+**Input:** <code>{exampleInput}</code>
+
+**Encoded:** <code>{exampleEncoded}</code>
+
+**Decoded:** <code>{exampleDecoded}</code>
+
+<AtbashDemo />
+
+#### Learn More
+
+- [Atbash on Wikipedia](https://en.wikipedia.org/wiki/Atbash)

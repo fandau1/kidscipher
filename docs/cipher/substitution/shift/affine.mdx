@@ -1,0 +1,51 @@
+---
+title: Affine
+sidebar_position: 1
+hide_table_of_contents: true
+---
+
+import { AffineCipher } from 'kidscipher';
+import AffineDemo from '@site/src/components/CipherDemo/AffineDemo';
+
+export const cipher = new AffineCipher(5, 8);
+export const exampleInput = 'AFFINE CIPHER';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Affine
+
+The **Affine cipher** is a substitution cipher driven by a formula. Each letter gets a position `i` in the alphabet (`A` = 0, `B` = 1, …, `Z` = 25) and is replaced by the letter at position:
+
+```text
+(a · i + b) mod 26
+```
+
+The two numbers form the key: `a` is the multiplier and `b` is the shift. For the mapping to be reversible, `a` must be **coprime with the alphabet length** (it needs a modular inverse).
+
+The Affine cipher generalizes two simpler ciphers:
+
+- **Shift / Caesar** is affine with `a = 1` (only `b` matters).
+- **Atbash** is affine with `a = -1` (mirroring the alphabet).
+
+## Encoding
+
+Example with `a = 5`, `b = 8`:
+
+- **A** (0) → (5·0 + 8) mod 26 = 8 → <code>{cipher.encode('A')}</code>
+- **F** (5) → (5·5 + 8) mod 26 = 7 → <code>{cipher.encode('F')}</code>
+
+**Input:** <code>{exampleInput}</code>
+
+**Encoded:** <code>{exampleEncoded}</code>
+
+**Decoded:** <code>{exampleDecoded}</code>
+
+## Decoding
+
+To decode, apply the inverse mapping `a⁻¹ · (j - b) mod 26`, where `a⁻¹` is the modular inverse of `a`. In practice you simply look each cipher letter up in the same table in the opposite direction.
+
+<AffineDemo />
+
+#### Learn More
+
+- [Affine cipher on Wikipedia](https://en.wikipedia.org/wiki/Affine_cipher)
