@@ -1,0 +1,54 @@
+---
+title: Tabulka
+description: Převeďte písmena na souřadnice v tabulce s klíčem.
+sidebar_position: 2
+hide_table_of_contents: true
+---
+
+import TableKeyFiveToFiveDemo from '@site/src/components/CipherDemo/TableKeyFiveToFiveDemo';
+import { TableKeyFiveToFiveCipher } from 'kidscipher';
+import TableWithKeyCipherTool from '@site/src/components/CipherTool/TableWithKeyCipherTool';
+
+export const rowKeys = ['1', '2', '3', '4', '5'];
+export const colKeys = ['H', 'O', 'M', 'E', 'R'];
+export const cipher = new TableKeyFiveToFiveCipher(rowKeys, colKeys);
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Tabulka
+
+Tabulka 5 × 5 používá pět znaků pro řádky a pět pro sloupce. Abeceda má 25 písmen bez `Q`.
+
+<div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
+  <TableWithKeyCipherTool />
+</div>
+
+## Zašifrování
+
+Najděte písmeno v tabulce a zapište jeho řádek a sloupec.
+
+- **H** → <code>{cipher.encode('H')}</code>
+- **E** → <code>{cipher.encode('E')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **O** → <code>{cipher.encode('O')}</code>
+
+## Rozluštění
+
+- Rozdělte šifrový text na dvojice souřadnic.
+- V tabulce vyhledejte řádek a sloupec podle klíče.
+- Souřadnici nahraďte příslušným písmenem.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Tabulka – Sifry Beil](https://sifry.sourceforge.net/abc_table.html)
+
+<TableKeyFiveToFiveDemo />

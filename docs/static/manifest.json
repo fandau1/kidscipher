@@ -20,10 +20,10 @@
   "screenshots": [],
   "shortcuts": [
     {
-      "name": "Ciphers",
-      "short_name": "Ciphers",
-      "description": "Browse cipher types",
-      "url": "/kidscipher/cipher/intro",
+      "name": "Caesar Cipher",
+      "short_name": "Caesar",
+      "description": "Try the Caesar cipher",
+      "url": "/kidscipher/cipher/substitution/shift/alphabet",
       "icons": [
         {
           "src": "/kidscipher/img/logo-kidscipher-square.png",

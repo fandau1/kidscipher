@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const CELL = 64;
 
@@ -12,6 +13,8 @@ const MATRIX: string[][] = [
 ];
 
 export default function ChineseCipherTool() {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const rows = MATRIX.length;
   const cols = MATRIX[0].length;
   const width = cols * CELL;
@@ -23,7 +26,9 @@ export default function ChineseCipherTool() {
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 380 }}
       role="img"
-      aria-label="Chinese cipher 5x5 table"
+      aria-label={
+        isCzech ? 'Tabulka čínštiny 5 × 5' : 'Chinese cipher 5x5 table'
+      }
     >
       <g stroke="currentColor" strokeWidth={TOOL_STROKE}>
         {Array.from({ length: cols - 1 }, (_, i) => (

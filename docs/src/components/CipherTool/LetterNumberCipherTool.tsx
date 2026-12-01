@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const CELL_W = 34;
 const ROW_H = 40;
@@ -6,6 +7,8 @@ const ROW_H = 40;
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 export default function LetterNumberCipherTool() {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const width = LETTERS.length * CELL_W;
   const height = 2 * ROW_H;
 
@@ -15,7 +18,9 @@ export default function LetterNumberCipherTool() {
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 900 }}
       role="img"
-      aria-label="Letter number (A1Z26) table"
+      aria-label={
+        isCzech ? 'Číselná šifra (A1Z26)' : 'Letter number (A1Z26) table'
+      }
     >
       <line
         x1={0}

@@ -1,0 +1,55 @@
+---
+title: Malý kříž
+description: Nahraďte písmena symboly z mřížky.
+sidebar_position: 2
+hide_table_of_contents: true
+---
+
+import { SmallCrossCipher } from 'kidscipher';
+import SmallCrossDemo from '@site/src/components/CipherDemo/SmallCrossDemo';
+import SmallCrossTool from '@site/src/components/CipherTool/SmallCrossTool';
+
+export const cipher = new SmallCrossCipher();
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Malý kříž
+
+Písmena nahraďte symboly z mřížky nebo tvary podobnými písmenu X. Šifře se říká také zednářská.
+
+<div style={{ textAlign: 'center' }}>
+  <SmallCrossTool />
+  <p style={{ fontSize: '0.9rem', color: '#666' }}>Mřížka šifry.</p>
+</div>
+
+## Zašifrování
+
+1. Najděte písmeno v mřížce.
+2. Nahraďte písmeno odpovídajícím symbolem.
+
+- **H** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('H')}</code>
+- **E** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('E')}</code>
+- **L** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('L')}</code>
+- **L** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('L')}</code>
+- **O** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('O')}</code>
+
+## Rozluštění
+
+1. Rozdělte zprávu na jednotlivé symboly.
+2. Každý symbol vyhledejte v mřížce.
+3. Nahraďte ho odpovídajícím písmenem.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Malý kříž na Wikipedii](https://en.wikipedia.org/wiki/Pigpen_cipher)
+
+<SmallCrossDemo />

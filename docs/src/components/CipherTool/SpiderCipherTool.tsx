@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 type Point = { letter: string; x: number; y: number };
 
@@ -38,13 +39,16 @@ const LETTERS: Point[] = [
 ];
 
 export default function SpiderCipherTool() {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
+
   return (
     <svg
       viewBox="0 0 600 420"
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 620 }}
       role="img"
-      aria-label="Spider cipher web"
+      aria-label={isCzech ? 'Pavoučí síť' : 'Spider cipher web'}
     >
       <g fill="none" stroke="currentColor" strokeWidth={TOOL_STROKE}>
         <rect x={OUTER.x} y={OUTER.y} width={OUTER.w} height={OUTER.h} />

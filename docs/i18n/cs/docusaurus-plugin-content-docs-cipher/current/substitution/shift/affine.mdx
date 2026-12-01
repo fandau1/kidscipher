@@ -1,0 +1,73 @@
+---
+title: Afinní šifra
+description: Kombinujte násobení a posun písmen v abecedě.
+sidebar_position: 1
+hide_table_of_contents: true
+---
+
+import { AffineCipher } from 'kidscipher';
+import AffineDemo from '@site/src/components/CipherDemo/AffineDemo';
+
+export const cipher = new AffineCipher(5, 8);
+export const exampleInput = 'AFFINE CIPHER';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Afinní šifra
+
+Písmena převedeme na čísla (`A` = 0, `B` = 1, …, `Z` = 25) a použijeme vzorec:
+
+```text
+(a · i + b) mod 26
+```
+
+Klíč tvoří `a` (násobitel) a `b` (posun). Číslo `a` musí být nesoudělné s délkou abecedy, aby šlo zprávu rozluštit.
+
+Zvláštní případy:
+
+- **Caesarova šifra** je afinní šifra s `a = 1`; mění se pouze posun `b`.
+- **Atbaš** odpovídá `a = -1` a obrací abecedu.
+
+## Zašifrování
+
+Příklad pro `a = 5` a `b = 8`:
+
+- **A** (0) → (5·0 + 8) mod 26 = 8 → <code>{cipher.encode('A')}</code>
+- **F** (5) → (5·5 + 8) mod 26 = 7 → <code>{cipher.encode('F')}</code>
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Rozluštění
+
+Použije se inverzní převod `a⁻¹ · (j - b) mod 26`, kde `a⁻¹` je modulární inverze čísla `a`. Prakticky lze písmena vyhledat ve stejné tabulce, tentokrát opačným směrem.
+
+## Vlastní abeceda
+
+Třetím argumentem konstruktoru lze zadat vlastní abecedu. Její délka je `n` a `a` musí být nesoudělné s `n`.
+
+```ts
+const digits = new AffineCipher(3, 1, [
+  '0',
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+]);
+```
+
+Upravte nastavení ve formuláři nebo v editoru JSON.
+
+<AffineDemo />
+
+## Odkazy
+
+- [Afinní šifra na Wikipedii](https://en.wikipedia.org/wiki/Affine_cipher)

@@ -1,5 +1,6 @@
 ---
 title: Affine
+description: Learn the Affine cipher combining multiplication and alphabet shifts, including key requirements and examples.
 sidebar_position: 1
 hide_table_of_contents: true
 ---
@@ -49,7 +50,18 @@ To decode, apply the inverse mapping `a⁻¹ · (j - b) mod 26`, where `a⁻¹` 
 The third constructor argument lets you supply your own ordered alphabet as an array of symbols. Positions `i` then refer to that alphabet (of length `n`) instead of `A`–`Z`, and `a` must be coprime with `n`. Without it the English `A`–`Z` alphabet is used.
 
 ```ts
-const digits = new AffineCipher(3, 1, ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+const digits = new AffineCipher(3, 1, [
+  '0',
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+]);
 ```
 
 In the demo below you can edit the whole configuration as a form (**GUI**) or as JSON (**JSON**) using the toggle above the fields.

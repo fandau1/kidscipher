@@ -1,8 +1,10 @@
 // src/pages/index.tsx
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from '../css/index.module.css';
 import BaseCipherDemo from '../components/CipherDemo/base/BaseCipherDemo';
 import {
@@ -60,23 +62,119 @@ const morse = new MorseCodeCipher();
 const secret = morse.encode('SOS');
 console.log(secret); // "... --- ..."`;
 
-const CIPHER_TYPES_LIST = [
-  {
-    category: 'Basic Ciphers',
-    items: ['Shift', 'Morsecode', 'Mobile', 'Affine'],
-  },
-  {
-    category: 'Cross symbol Ciphers',
-    items: ['Poland', 'Small', 'Hebrew', 'Different'],
-  },
-  {
-    category: 'Special Ciphers',
-    items: ['Chinese', 'Fraction'],
-  },
-];
-
 export default function Home() {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
+  const defaultHomePath = useBaseUrl('/');
+  const czechHomePath = useBaseUrl('/cs/');
   const [selectedCipher, setSelectedCipher] = useState(DEMO_CIPHERS[0]);
+  const copy = isCzech
+    ? {
+        title: 'Šifry online',
+        description:
+          'Zašifrujte zprávu nebo ji rozluštěte. Vyzkoušejte Caesarovu šifru, Malý kříž, číselnou šifru (A1Z26) a Morseovu abecedu.',
+        heroSubtitle:
+          'Zašifrujte text, rozluštěte zprávu a objevte klasické šifry.',
+        explore: 'Zobrazit další šifry',
+        apiTitle: 'Knihovna pro JavaScript',
+        apiSubtitle:
+          'Lehká TypeScript knihovna bez závislostí pro výuku, hry i projekty.',
+        zeroDependencies: 'Bez závislostí',
+        zeroDependenciesText: 'Přidejte ji do projektu bez dalších balíčků.',
+        typescript: 'Navrženo pro TypeScript',
+        typescriptText: 'Typy a našeptávání usnadňují práci se šiframi.',
+        universal: 'Prohlížeč i Node.js',
+        universalText: 'Používejte ji ve webových aplikacích i na serveru.',
+        fontTitle: 'Vlastní písmo pro šifrovací symboly',
+        fontSubtitle: 'Zobrazte zašifrovaný text jako grafické symboly.',
+        downloadTtf: 'Stáhnout TTF',
+        downloadWoff: 'Stáhnout WOFF',
+        downloadWoff2: 'Stáhnout WOFF2',
+        fontDescription:
+          'Písmo Kidscipher převádí výstup vybraných šifer na symboly pro hry a pracovní listy.',
+        demoNames: {
+          cross_poland: 'Polský kříž',
+          morse: 'Morseova abeceda',
+          caesar: 'Caesarova šifra',
+          affine: 'Afinní šifra',
+          chinese: 'Čínština',
+          mobile: 'Mobilní šifra',
+        },
+      }
+    : {
+        title: 'Kidscipher — Educational Ciphers and Online Cipher Tools',
+        description:
+          'Try free online cipher tools: Caesar cipher, Morse code, Pigpen cipher, and more. Encode and decode secret messages or use the Kidscipher npm library.',
+        heroSubtitle:
+          'Explore classic ciphers, encode text online, and create secret messages for learning and play.',
+        explore: 'Show more ciphers',
+        apiTitle: 'Easy-to-Use JavaScript API',
+        apiSubtitle:
+          'A lightweight, dependency-free TypeScript library for learning, games, and projects.',
+        zeroDependencies: 'Zero Dependencies',
+        zeroDependenciesText:
+          'The library is self-contained and lightweight, making it easy to add to your project.',
+        typescript: 'TypeScript First',
+        typescriptText:
+          'Types and editor autocomplete make every cipher straightforward to use.',
+        universal: 'Browser and Node.js',
+        universalText:
+          'Use the same cipher tools in web applications and on the server.',
+        fontTitle: 'Custom Font for Cipher Symbols',
+        fontSubtitle:
+          'Render encoded text as symbols for cipher games, worksheets, and escape rooms.',
+        downloadTtf: 'Download TTF',
+        downloadWoff: 'Download WOFF',
+        downloadWoff2: 'Download WOFF2',
+        fontDescription:
+          'The Kidscipher font turns selected cipher output into graphical symbols. Use it to create puzzles, cipher games, and educational materials.',
+        demoNames: {
+          cross_poland: 'Poland Cross',
+          morse: 'Morse Code',
+          caesar: 'Caesar',
+          affine: 'Affine',
+          chinese: 'Chinese',
+          mobile: 'Mobile',
+        },
+      };
+  const demoNames: Record<string, string> = copy.demoNames;
+  const codeExample = isCzech
+    ? `import { ShiftAlphabetCipher, MorseCodeCipher } from 'kidscipher';
+
+// Caesarova šifra s posunem 3
+const caesar = new ShiftAlphabetCipher(3);
+const encoded = caesar.encode('Hello World');
+console.log(encoded); // "Khoor Zruog"
+
+// Morseova abeceda
+const morse = new MorseCodeCipher();
+const secret = morse.encode('SOS');
+console.log(secret); // "... --- ..."`
+    : CODE_EXAMPLE;
+
+  useEffect(() => {
+    // The dev server serves a single locale, so redirecting to /cs/ would 404.
+    if (process.env.NODE_ENV !== 'production') return;
+
+    const detectionKey = 'kidscipher-language-detected';
+    if (sessionStorage.getItem(detectionKey)) return;
+    sessionStorage.setItem(detectionKey, 'true');
+
+    const currentPath = window.location.pathname.endsWith('/')
+      ? window.location.pathname
+      : `${window.location.pathname}/`;
+    if (currentPath !== defaultHomePath || isCzech) return;
+    if (document.referrer.startsWith(window.location.origin)) return;
+
+    const browserLanguages = navigator.languages?.length
+      ? navigator.languages
+      : [navigator.language];
+    const prefersCzech = browserLanguages.some((language) =>
+      /^cs(?:-|$)/i.test(language),
+    );
+
+    if (prefersCzech) window.location.replace(czechHomePath);
+  }, [czechHomePath, defaultHomePath, isCzech]);
 
   const appShowcase = () => {
     return (
@@ -92,7 +190,7 @@ export default function Home() {
               onClick={() => setSelectedCipher(cipher)}
             >
               <span className={styles.cipherIcon}>{cipher.icon}</span>
-              <span className={styles.cipherName}>{cipher.name}</span>
+              <span className={styles.cipherName}>{demoNames[cipher.id]}</span>
             </button>
           ))}
         </div>
@@ -102,26 +200,21 @@ export default function Home() {
   };
 
   return (
-    <Layout
-      title="Kidscipher"
-      description="Educational and fun cipher library with custom font support"
-    >
+    <Layout title={copy.title} description={copy.description}>
       {/* Hero Section */}
       <header className={clsx('hero', styles.heroBanner)}>
         <div className="container">
           <h1 className="hero__title">Kidscipher</h1>
-          <p className="hero__subtitle">
-            Educational ciphers for learning, games & creativity
-          </p>
-          {appShowcase()}
+          <p className="hero__subtitle">{copy.heroSubtitle}</p>
           <div className={styles.buttons}>
             <Link
-              className="button button--secondary button--lg"
-              to="/cipher/intro"
+              className={clsx('button button--lg', styles.cipherListButton)}
+              to="/cipher/substitution/shift/alphabet"
             >
-              Explore more Ciphers
+              {copy.explore} <span aria-hidden="true">→</span>
             </Link>
           </div>
+          {appShowcase()}
         </div>
       </header>
 
@@ -130,39 +223,26 @@ export default function Home() {
         <section className={styles.apiSection}>
           <div className="container">
             <div className={styles.sectionHeader}>
-              <h2>Easy to Use API</h2>
-              <p className={styles.sectionSubtitle}>
-                Simple, intuitive, and powerful. Zero dependencies, pure
-                TypeScript.
-              </p>
+              <h2>{copy.apiTitle}</h2>
+              <p className={styles.sectionSubtitle}>{copy.apiSubtitle}</p>
             </div>
 
             <div className={styles.apiContent}>
               <div className={styles.apiFeatures}>
                 <div className={styles.featureItem}>
                   <div className={styles.featureIcon}></div>
-                  <h3>Zero Dependencies</h3>
-                  <p>
-                    Lightweight and efficient with no external dependencies. The
-                    entire library is self-contained, making it perfect for
-                    projects where bundle size matters.
-                  </p>
+                  <h3>{copy.zeroDependencies}</h3>
+                  <p>{copy.zeroDependenciesText}</p>
                 </div>
                 <div className={styles.featureItem}>
                   <div className={styles.featureIcon}></div>
-                  <h3>TypeScript First</h3>
-                  <p>
-                    Built with TypeScript for excellent IDE support,
-                    autocomplete, and type safety. Catch errors before runtime.
-                  </p>
+                  <h3>{copy.typescript}</h3>
+                  <p>{copy.typescriptText}</p>
                 </div>
                 <div className={styles.featureItem}>
                   <div className={styles.featureIcon}></div>
-                  <h3>Universal</h3>
-                  <p>
-                    Works seamlessly in browsers, Node.js, and modern
-                    frameworks. One library, every JavaScript environment.
-                  </p>
+                  <h3>{copy.universal}</h3>
+                  <p>{copy.universalText}</p>
                 </div>
               </div>
 
@@ -173,7 +253,7 @@ export default function Home() {
                   <span className={styles.codeDot}></span>
                   <span className={styles.codeTitle}>example.ts</span>
                 </div>
-                <CodeBlock language="typescript">{CODE_EXAMPLE}</CodeBlock>
+                <CodeBlock language="typescript">{codeExample}</CodeBlock>
               </div>
             </div>
           </div>
@@ -183,11 +263,8 @@ export default function Home() {
         <section className={styles.fontSection}>
           <div className="container">
             <div className={styles.sectionHeader}>
-              <h2>Custom Font Support</h2>
-              <p className={styles.sectionSubtitle}>
-                Transform your ciphers into stunning visual symbols with the
-                Kidscipher font family.
-              </p>
+              <h2>{copy.fontTitle}</h2>
+              <p className={styles.sectionSubtitle}>{copy.fontSubtitle}</p>
             </div>
 
             <div className={styles.fontDownloads}>
@@ -196,34 +273,32 @@ export default function Home() {
                 download="Kidscipher.ttf"
                 className={styles.fontDownloadButton}
               >
-                Download TTF
+                {copy.downloadTtf}
               </a>
               <a
                 href={fontWOFF}
                 download="Kidscipher.woff"
                 className={styles.fontDownloadButton}
               >
-                Download WOFF
+                {copy.downloadWoff}
               </a>
               <a
                 href={fontWOFF2}
                 download="Kidscipher.woff2"
                 className={styles.fontDownloadButton}
               >
-                Download WOFF2
+                {copy.downloadWoff2}
               </a>
             </div>
 
             <div className={styles.fontShowcase}>
-              <p className={styles.fontDescription}>
-                The Kidscipher font collection renders encoded text as unique,
-                beautiful symbols. Perfect for creating puzzles, escape rooms,
-                educational materials, or adding mystery to your designs.
-              </p>
+              <p className={styles.fontDescription}>{copy.fontDescription}</p>
 
               <div className={styles.fontExamples}>
                 <div className={styles.fontExample}>
-                  <div className={styles.fontLabel}>Poland Cross Cipher</div>
+                  <div className={styles.fontLabel}>
+                    {isCzech ? 'Polský kříž' : 'Poland Cross Cipher'}
+                  </div>
                   <div
                     className={styles.fontDisplay}
                     style={{ fontFamily: 'kidscipher' }}
@@ -234,7 +309,9 @@ export default function Home() {
                   </div>
                 </div>
                 <div className={styles.fontExample}>
-                  <div className={styles.fontLabel}>Small Cross Cipher</div>
+                  <div className={styles.fontLabel}>
+                    {isCzech ? 'Malý kříž' : 'Small Cross Cipher'}
+                  </div>
                   <div
                     className={styles.fontDisplay}
                     style={{ fontFamily: 'kidscipher' }}
@@ -245,7 +322,9 @@ export default function Home() {
                   </div>
                 </div>
                 <div className={styles.fontExample}>
-                  <div className={styles.fontLabel}>Chinese Cipher</div>
+                  <div className={styles.fontLabel}>
+                    {isCzech ? 'Čínština' : 'Chinese Cipher'}
+                  </div>
                   <div
                     className={styles.fontDisplay}
                     style={{ fontFamily: 'kidscipher' }}
@@ -256,7 +335,9 @@ export default function Home() {
                   </div>
                 </div>
                 <div className={styles.fontExample}>
-                  <div className={styles.fontLabel}>Fraction Cipher</div>
+                  <div className={styles.fontLabel}>
+                    {isCzech ? 'Zlomky' : 'Fraction Cipher'}
+                  </div>
                   <div
                     className={styles.fontDisplay}
                     style={{ fontFamily: 'kidscipher', fontSize: '2rem' }}
@@ -267,48 +348,6 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: Multiple Cipher Types */}
-        <section className={styles.cipherTypesSection}>
-          <div className="container">
-            <div className={styles.sectionHeader}>
-              <h2>Multiple Cipher Types</h2>
-              <p className={styles.sectionSubtitle}>
-                Support for substitution, shift, cross, table, morse code, and
-                many more cipher types with flexible options.
-              </p>
-            </div>
-
-            <div className={styles.cipherTypesGrid}>
-              {CIPHER_TYPES_LIST.map((group, idx) => (
-                <div key={idx} className={styles.cipherTypeCard}>
-                  <h3 className={styles.cipherTypeCategory}>
-                    {group.category}
-                  </h3>
-                  <ul className={styles.cipherTypeList}>
-                    {group.items.map((item, itemIdx) => (
-                      <li key={itemIdx}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <div className={styles.cipherTypesFooter}>
-              <p>
-                Each cipher comes with extensive configuration options, allowing
-                you to customize behavior, handle edge cases, and create unique
-                encoding schemes.
-              </p>
-              <Link
-                className="button button--primary button--lg"
-                to="/cipher/intro"
-              >
-                Explore All Ciphers →
-              </Link>
             </div>
           </div>
         </section>

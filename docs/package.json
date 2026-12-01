@@ -4,7 +4,11 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "start": "docusaurus clear && docusaurus start",
+    "start": "docusaurus start",
+    "start:cs": "docusaurus start --locale cs",
+    "dev": "docusaurus start",
+    "dev:cs": "docusaurus start --locale cs",
+    "preview": "docusaurus build && docusaurus serve",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",

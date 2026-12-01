@@ -1,0 +1,58 @@
+---
+title: Hebrejština
+description: Převeďte písmena na symboly z křížové mřížky.
+sidebar_position: 3
+hide_table_of_contents: true
+---
+
+import { HebrewCrossCipher } from 'kidscipher';
+import HebrewCrossDemo from '@site/src/components/CipherDemo/HebrewCrossDemo';
+import HebrewCrossTool from '@site/src/components/CipherTool/HebrewCrossTool';
+
+export const cipher = new HebrewCrossCipher();
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Hebrejština
+
+Písmena nahraďte symboly podle jejich pozice v křížové mřížce.
+
+<div style={{ textAlign: 'center' }}>
+  <HebrewCrossTool />
+  <p style={{ fontSize: '0.9rem', color: '#666' }}>Mřížka hebrejštiny.</p>
+</div>
+
+## Zašifrování
+
+Písmeno nahraďte obrysem políčka a tečkou na příslušném místě.
+
+- **H** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('H')}</code>
+- **E** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('E')}</code>
+- **L** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('L')}</code>
+- **L** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('L')}</code>
+- **O** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('O')}</code>
+
+1. Najděte písmeno v mřížce.
+2. Nakreslete obrys jeho políčka.
+3. Přidejte tečku vlevo, uprostřed nebo vpravo podle tabulky.
+
+## Rozluštění
+
+1. Rozdělte zprávu na symboly.
+2. Najděte jejich obrys v tabulce.
+3. Podle tečky určete písmeno.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Hebrejština na Shaman.cz](http://www.shaman.cz/sifrovani/sifra-hebrejstina.htm)
+
+<HebrewCrossDemo />

@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const CELL = 60;
 
@@ -10,6 +11,8 @@ type PlayfairCipherToolProps = {
 export default function PlayfairCipherTool({
   square,
 }: PlayfairCipherToolProps) {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const rows = square.length;
   const cols = square[0]?.length ?? 0;
   const width = cols * CELL;
@@ -21,7 +24,9 @@ export default function PlayfairCipherTool({
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 340 }}
       role="img"
-      aria-label="Playfair key square"
+      aria-label={
+        isCzech ? 'Klíčový čtverec Playfairovy šifry' : 'Playfair key square'
+      }
     >
       <g stroke="currentColor" strokeWidth={TOOL_STROKE}>
         {Array.from({ length: cols - 1 }, (_, i) => (

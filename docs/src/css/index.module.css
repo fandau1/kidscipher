@@ -19,6 +19,20 @@
   flex-wrap: wrap;
 }
 
+.cipherListButton {
+  border: 0;
+  background: var(--ifm-color-white);
+  color: var(--ifm-color-primary-darkest);
+  font-weight: 700;
+  box-shadow: var(--ifm-shadow-lg);
+}
+
+.cipherListButton:hover {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-primary-darker);
+  transform: translateY(-2px);
+}
+
 /* Demo Container */
 .demoContainer {
   margin: 2rem auto;
@@ -97,8 +111,7 @@
 }
 
 /* Sections */
-.apiSection,
-.cipherTypesSection {
+.apiSection {
   padding: 5rem 0;
   background: var(--ifm-color-emphasis-100);
 }
@@ -245,81 +258,11 @@
   line-height: 1.8;
 }
 
-/* Cipher Types */
-.cipherTypesGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-
-.cipherTypeCard {
-  background: var(--ifm-background-surface-color);
-  padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: var(--ifm-shadow-sm);
-  transition: box-shadow 0.3s ease;
-}
-
-.cipherTypeCard:hover {
-  box-shadow: var(--ifm-shadow-lg);
-}
-
-.cipherTypeCategory {
-  font-size: 1.125rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--ifm-color-emphasis-200);
-}
-
-.cipherTypeList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.cipherTypeList li {
-  padding: 0.5rem 0;
-  color: var(--ifm-color-emphasis-700);
-  font-size: 0.9375rem;
-  position: relative;
-  padding-left: 1.5rem;
-}
-
-.cipherTypeList li::before {
-  content: '→';
-  position: absolute;
-  left: 0;
-  color: var(--ifm-color-primary);
-  font-weight: bold;
-}
-
-.cipherTypesFooter {
-  text-align: center;
-  margin-top: 3rem;
-  padding-top: 3rem;
-  border-top: 2px solid var(--ifm-color-emphasis-200);
-}
-
-.cipherTypesFooter p {
-  font-size: 1.125rem;
-  color: var(--ifm-color-emphasis-600);
-  margin-bottom: 2rem;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
 /* Responsive Design */
 @media (max-width: 996px) {
   .apiContent,
   .fontExamples {
     grid-template-columns: 1fr;
-  }
-
-  .cipherTypesGrid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   }
 }
 
@@ -355,8 +298,7 @@
   }
 
   .apiSection,
-  .fontSection,
-  .cipherTypesSection {
+  .fontSection {
     padding: 3rem 0;
   }
 

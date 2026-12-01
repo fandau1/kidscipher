@@ -1,0 +1,55 @@
+---
+title: Čínština
+description: Převeďte písmena na symboly připomínající čínské znaky.
+sidebar_position: 4
+hide_table_of_contents: true
+---
+
+import ChineseDemo from '@site/src/components/CipherDemo/ChineseDemo';
+import ChineseCipherTool from '@site/src/components/CipherTool/ChineseCipherTool';
+import { ChineseCipher } from 'kidscipher';
+
+export const cipher = new ChineseCipher();
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Čínština
+
+Písmena zapisujte pomocí svislých a vodorovných čar podle tabulky. Tato varianta nepodporuje `Q`.
+
+<div style={{ textAlign: 'center' }}>
+  <ChineseCipherTool />
+  <p style={{ fontSize: '0.9rem', color: '#666' }}>Tabulka čínštiny.</p>
+</div>
+
+## Zašifrování
+
+1. Najděte písmeno v tabulce.
+2. Počet svislých čar určuje sloupec, počet vodorovných čar řádek.
+3. Nakreslete odpovídající symbol.
+
+- **A** → <code style={{fontFamily: 'kidscipher', fontSize: 32}}>{cipher.encode('A')}</code>
+- **B** → <code style={{fontFamily: 'kidscipher', fontSize: 32}}>{cipher.encode('B')}</code>
+- **C** → <code style={{fontFamily: 'kidscipher', fontSize: 32}}>{cipher.encode('C')}</code>
+- **D** → <code style={{fontFamily: 'kidscipher', fontSize: 32}}>{cipher.encode('D')}</code>
+- **E** → <code style={{fontFamily: 'kidscipher', fontSize: 32}}>{cipher.encode('E')}</code>
+
+## Rozluštění
+
+1. Spočítejte svislé a vodorovné čáry.
+2. Podle jejich počtu najděte písmeno v tabulce.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code style={{fontFamily: 'kidscipher', fontSize: 32}}>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Přehled šifer na Zoubek.cz](https://www.zoubek.cz/homepage/sifry/index.html%23TABULKY)
+
+<ChineseDemo />

@@ -1,0 +1,56 @@
+---
+title: Polský kříž
+description: Nahraďte písmena symboly z křížové mřížky.
+sidebar_position: 1
+hide_table_of_contents: true
+---
+
+import { PolandCrossCipher } from 'kidscipher';
+import PolandCrossDemo from '@site/src/components/CipherDemo/PolandCrossDemo';
+import PolandCrossTool from '@site/src/components/CipherTool/PolandCrossTool';
+
+export const cipher = new PolandCrossCipher();
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Polský kříž
+
+Písmena nahraďte obrysem políčka a polohou tečky v křížové mřížce.
+
+<div style={{ textAlign: 'center' }}>
+  <PolandCrossTool />
+  <p style={{ fontSize: '0.9rem', color: '#666' }}>Polský kříž.</p>
+</div>
+
+## Zašifrování
+
+1. Najděte písmeno v mřížce.
+2. Nakreslete obrys jeho políčka.
+3. Tečku umístěte vlevo, uprostřed nebo vpravo.
+
+- **H** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('H')}</code>
+- **E** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('E')}</code>
+- **L** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('L')}</code>
+- **L** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('L')}</code>
+- **O** → <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{cipher.encode('O')}</code>
+
+## Rozluštění
+
+1. Rozdělte zprávu na symboly.
+2. Najděte jejich obrys v tabulce.
+3. Podle tečky určete písmeno.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code style={{fontFamily: 'kidscipher', fontSize: 20}}>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Polský kříž na Shaman.cz](http://www.shaman.cz/sifrovani/velky-polsky-kriz.htm)
+
+<PolandCrossDemo />

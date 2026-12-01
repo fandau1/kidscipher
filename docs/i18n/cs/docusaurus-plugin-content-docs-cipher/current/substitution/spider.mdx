@@ -1,0 +1,53 @@
+---
+title: Pavoučí síť
+description: Nahraďte písmena dvojicemi podle jejich polohy v mřížce.
+sidebar_position: 8
+hide_table_of_contents: true
+---
+
+import { SpiderCipher } from 'kidscipher';
+import SpiderCipherDemo from '@site/src/components/CipherDemo/SpiderCipherDemo';
+import SpiderCipherTool from '@site/src/components/CipherTool/SpiderCipherTool';
+
+export const cipher = new SpiderCipher();
+export const exampleInput = 'HELLO KENNY';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Pavoučí síť
+
+Písmena nahrazuje dvojicemi podle polohy v mřížce podobné pavučině. Tato varianta neobsahuje `Q` a `W`.
+
+<div style={{ textAlign: 'center' }}>
+  <SpiderCipherTool />
+  <p style={{ fontSize: '0.9rem', color: '#666' }}>Pavoučí síť.</p>
+</div>
+
+## Zašifrování
+
+Vyhledejte každé písmeno v mřížce pavučiny a nahraďte ho odpovídající dvojicí písmen. Pokud má písmeno více možných dvojic, při opakovaném použití se střídají.
+
+- `A → BC / JX / DG`
+- `B → AC / FX / EH`
+
+## Rozluštění
+
+1. Rozdělte zašifrovaný text na dvojice písmen.
+2. Každou dvojici vyhledejte v mřížce.
+3. Dvojici nahraďte původním písmenem.
+
+## Příklad
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Bifidová šifra na Wikipedii](https://en.wikipedia.org/wiki/Bifid_cipher)
+- [Polybiův čtverec](https://en.wikipedia.org/wiki/Polybius_square)
+- [Pavoučí síť – Sifry Beil](https://sifry.sourceforge.net/abc_spider.html)
+
+## Vyzkoušejte
+
+<SpiderCipherDemo />

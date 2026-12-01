@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import BaseCipherDemo from './BaseCipherDemo';
 import { Schema, DynamicForm } from '../../DynamicForm/DynamicForm';
 import { Cipher } from '../../../../../dist/types';
@@ -15,6 +16,9 @@ export default function GenericCipherDemo({
   createCipherInstance,
   title = 'Demo',
 }: GenericCipherDemoProps) {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
+
   // Safe fallback: empty object if constructorOptions is undefined
   const constructorFields =
     schema.constructorOptions?.type === 'object'
@@ -53,7 +57,9 @@ export default function GenericCipherDemo({
 
       {Object.keys(constructorFields).length > 0 && (
         <div className={styles.formSection}>
-          <h3 className={styles.subsectionTitle}>Constructor Options</h3>
+          <h3 className={styles.subsectionTitle}>
+            {isCzech ? 'Možnosti konstruktoru' : 'Constructor Options'}
+          </h3>
           <DynamicForm
             schema={constructorFields}
             values={constructorConfig}
@@ -64,7 +70,9 @@ export default function GenericCipherDemo({
 
       {Object.keys(cipherFields).length > 0 && (
         <div className={styles.formSection}>
-          <h3 className={styles.subsectionTitle}>Configuration</h3>
+          <h3 className={styles.subsectionTitle}>
+            {isCzech ? 'Nastavení šifry' : 'Configuration'}
+          </h3>
           <DynamicForm
             schema={cipherFields}
             values={cipherConfiguration}
@@ -84,7 +92,9 @@ export default function GenericCipherDemo({
                   setIsEncodeOpen(!isEncodeOpen);
                 }}
               >
-                <span>Encode Options</span>
+                <span>
+                  {isCzech ? 'Možnosti zašifrování' : 'Encode Options'}
+                </span>
               </summary>
               {isEncodeOpen && (
                 <div className={styles.optionsContent}>
@@ -107,7 +117,9 @@ export default function GenericCipherDemo({
                   setIsDecodeOpen(!isDecodeOpen);
                 }}
               >
-                <span>Decode Options</span>
+                <span>
+                  {isCzech ? 'Možnosti rozluštění' : 'Decode Options'}
+                </span>
               </summary>
               {isDecodeOpen && (
                 <div className={styles.optionsContent}>
@@ -129,7 +141,11 @@ export default function GenericCipherDemo({
           cipherConfiguration={cipherConfiguration}
           encodeOptions={encodeOptions}
           decodeOptions={decodeOptions}
-          defaultValue="The quick brown fox jumps over the lazy dog"
+          defaultValue={
+            isCzech
+              ? 'Tajna zprava'
+              : 'The quick brown fox jumps over the lazy dog'
+          }
         />
       )}
     </div>

@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const CELL_W = 32;
 const ROW_H = 40;
@@ -7,6 +8,8 @@ const PLAIN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const CIPHER = [...PLAIN].reverse();
 
 export default function AtbashCipherTool() {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const width = PLAIN.length * CELL_W;
   const height = 2 * ROW_H;
 
@@ -16,7 +19,11 @@ export default function AtbashCipherTool() {
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 860 }}
       role="img"
-      aria-label="Atbash cipher alphabet mapping"
+      aria-label={
+        isCzech
+          ? 'Převod podle obrácené abecedy'
+          : 'Atbash cipher alphabet mapping'
+      }
     >
       <line
         x1={0}

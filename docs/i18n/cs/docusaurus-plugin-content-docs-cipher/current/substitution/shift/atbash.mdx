@@ -1,0 +1,52 @@
+---
+title: Atbaš
+description: Šifrujte pomocí obrácené abecedy.
+sidebar_position: 2
+hide_table_of_contents: true
+---
+
+import { AtbashCipher } from 'kidscipher';
+import AtbashDemo from '@site/src/components/CipherDemo/AtbashDemo';
+import AtbashCipherTool from '@site/src/components/CipherTool/AtbashCipherTool';
+
+export const cipher = new AtbashCipher();
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Atbaš
+
+Každé písmeno nahraďte jeho protějškem v obrácené abecedě: `A` → `Z`, `B` → `Y`, `C` → `X`. Stejné pravidlo slouží k zašifrování i rozluštění.
+
+<AtbashCipherTool />
+
+Šifrují se pouze písmena. **Mezery zůstávají, interpunkce se vynechává** a velikost písmen nehraje roli.
+
+## Zašifrování
+
+1. Vezměte písmeno zprávy.
+2. Nahraďte ho písmenem na stejné pozici, ale počítaným od konce abecedy.
+
+Příklad `HELLO WORLD`:
+
+- **H** → <code>{cipher.encode('H')}</code>
+- **E** → <code>{cipher.encode('E')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **O** → <code>{cipher.encode('O')}</code>
+
+## Rozluštění
+
+Atbaš je vlastní inverzní šifra: pokud pravidlo použijete dvakrát, dostanete původní text.
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+<AtbashDemo />
+
+## Odkazy
+
+- [Atbaš na Wikipedii](https://en.wikipedia.org/wiki/Atbash)

@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const BODY = { w: 240, h: 496, rx: 18 };
 const SCREEN = { x: 30, y: 30, w: 180, h: 96, rx: 4 };
@@ -27,13 +28,20 @@ const KEYS: { digit: string; letters: string }[] = [
 ];
 
 export default function MobileCipherTool() {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
+
   return (
     <svg
       viewBox={`0 0 ${BODY.w} ${BODY.h}`}
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 260 }}
       role="img"
-      aria-label="Mobile (T9) feature phone keypad"
+      aria-label={
+        isCzech
+          ? 'Klávesnice tlačítkového telefonu'
+          : 'Mobile (T9) feature phone keypad'
+      }
     >
       {/* Phone body */}
       <rect

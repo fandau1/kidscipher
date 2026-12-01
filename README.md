@@ -6,6 +6,8 @@
 
 Kidscipher is an npm library for encoding and decoding educational and fun ciphers. It mainly provides ciphers that can be solved as a game and also includes a custom font `Kidscipher`, which makes it possible to work with graphical ciphers and symbols.
 
+Try the [online cipher tools and documentation](https://fandau1.github.io/kidscipher/).
+
 ## Install
 
 ```bash

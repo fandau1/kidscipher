@@ -1,0 +1,61 @@
+---
+title: Mobilní šifra
+description: Zapište písmena čísly tlačítkové klávesnice.
+sidebar_position: 6
+hide_table_of_contents: true
+---
+
+import { MobileCipher } from 'kidscipher';
+import MobileCipherDemo from '@site/src/components/CipherDemo/MobileCipherDemo';
+import MobileCipherTool from '@site/src/components/CipherTool/MobileCipherTool';
+
+export const cipher = new MobileCipher();
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Mobilní šifra
+
+Každé písmeno odpovídá klávese a počtu jejích stisknutí.
+
+<div style={{ textAlign: 'center' }}>
+  <MobileCipherTool />
+  <p style={{ fontSize: '0.9rem', color: '#666' }}>
+    Klávesnice pro převod písmen na čísla.
+  </p>
+</div>
+
+## Zašifrování
+
+Najděte písmeno na klávesnici a zapište číslo klávesy tolikrát, kolikrát byste ji stiskli.
+
+- **H** → dvakrát klávesa **4** → `44`
+- **E** → dvakrát klávesa **3** → `33`
+- **L** → třikrát klávesa **5** → `555`
+- **O** → třikrát klávesa **6** → `666`
+- **Mezera** → jednou klávesa **1** → `1`
+
+## Rozluštění
+
+1. Rozdělte čísla do skupin podle opakovaných číslic.
+2. Spočítejte, kolikrát se číslice v každé skupině opakuje.
+3. Podle klávesnice určete písmeno na dané pozici.
+
+Například `44` znamená druhé písmeno na klávese 4, tedy H.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Prediktivní psaní T9 na Wikipedii](<https://en.wikipedia.org/wiki/T9_(predictive_text)>)
+- [Mobilní šifra – Sifry Beil](https://sifry.sourceforge.net/abc_mobil.html)
+
+## Vyzkoušejte
+
+<MobileCipherDemo />

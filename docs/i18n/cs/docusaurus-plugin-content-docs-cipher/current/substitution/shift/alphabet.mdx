@@ -1,0 +1,88 @@
+---
+title: Posunutá abeceda (Caesarova šifra)
+description: Zašifrujte text posunem písmen v abecedě.
+sidebar_position: 3
+hide_table_of_contents: true
+---
+
+import { ShiftAlphabetCipher } from 'kidscipher';
+import ShiftAlphabetDemo from '@site/src/components/CipherDemo/ShiftAlphabetDemo';
+import ShiftCipherTool from '@site/src/components/CipherTool/ShiftCipherTool';
+
+export const cipher = new ShiftAlphabetCipher(3);
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+export let shift = 3;
+export const alphabet = [
+  'A',
+  'B',
+  'C',
+  'D',
+  'E',
+  'F',
+  'G',
+  'H',
+  'I',
+  'J',
+  'K',
+  'L',
+  'M',
+  'N',
+  'O',
+  'P',
+  'Q',
+  'R',
+  'S',
+  'T',
+  'U',
+  'V',
+  'W',
+  'X',
+  'Y',
+  'Z',
+];
+export const shifted_alphabet = alphabet
+  .slice(shift)
+  .concat(alphabet.slice(0, shift));
+
+# Posunutá abeceda (Caesarova šifra)
+
+Každé písmeno nahraďte písmenem o zadaný počet míst dál v abecedě.
+
+<ShiftCipherTool />
+
+## Zašifrování
+
+V tomto příkladu je posun nastavený na **3**.
+
+1. Vezměte písmeno původní zprávy.
+2. Posuňte se v abecedě o zadaný počet míst.
+
+- **H** → <code>{cipher.encode('H')}</code>
+- **E** → <code>{cipher.encode('E')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **O** → <code>{cipher.encode('O')}</code>
+
+## Rozluštění
+
+1. Vezměte písmeno zašifrované zprávy.
+2. Posuňte se v abecedě o stejný počet míst opačným směrem.
+
+## Příklad
+
+Posun: **3**
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Caesarova šifra na Wikipedii](https://en.wikipedia.org/wiki/Caesar_cipher)
+
+<ShiftAlphabetDemo />

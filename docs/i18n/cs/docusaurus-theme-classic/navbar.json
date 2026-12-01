@@ -1,0 +1,26 @@
+{
+  "title": {
+    "message": "Kidscipher",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Logo Kidscipher",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Ciphers": {
+    "message": "Šifry",
+    "description": "Navbar item with label Ciphers"
+  },
+  "item.label.API": {
+    "message": "API",
+    "description": "Navbar item with label API"
+  },
+  "item.label.npm": {
+    "message": "npm",
+    "description": "Navbar item with label npm"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

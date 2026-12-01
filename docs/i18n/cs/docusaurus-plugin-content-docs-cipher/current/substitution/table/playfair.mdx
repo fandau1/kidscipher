@@ -1,0 +1,61 @@
+---
+title: Playfairova šifra
+description: Převeďte dvojice písmen podle jejich polohy ve čtverci 5 × 5.
+sidebar_position: 3
+hide_table_of_contents: true
+---
+
+import { PlayfairCipher } from 'kidscipher';
+import PlayfairDemo from '@site/src/components/CipherDemo/PlayfairDemo';
+import PlayfairCipherTool from '@site/src/components/CipherTool/PlayfairCipherTool';
+
+export const cipher = new PlayfairCipher('MONARCHY');
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+export const square = cipher.getKeySquare();
+
+# Playfairova šifra
+
+Šifra nahrazuje dvojice písmen podle jejich polohy ve čtverci 5 × 5. Klíčové slovo určuje jeho obsah. Ve výchozí abecedě se `J` slučuje s `I`.
+
+Ve výchozím nastavení šifra zachovává hranice slov a zpracovává každé slovo samostatně. Nastavením `preserveWords: false` lze zprávu převést jako souvislý text.
+
+## Klíčový čtverec
+
+Nejdříve se do čtverce zapíší jedinečná písmena klíčového slova, za nimi zbytek abecedy.
+
+<PlayfairCipherTool square={square} />
+
+## Zašifrování
+
+Každou dvojici písmen upravte podle její pozice:
+
+- **Stejný řádek** → každé písmeno nahraďte znakem napravo (na konci pokračujte od začátku).
+- **Stejný sloupec** → každé písmeno nahraďte znakem pod ním (dole pokračujte shora).
+- **Obdélník** → písmena vyměňte za znaky ve stejném řádku, ale v druhém sloupci.
+
+Opakované písmeno v jedné dvojici se oddělí výplňovým znakem (výchozí `X`); lichý poslední znak se doplní stejným způsobem.
+
+- **H** → <code>{cipher.encode('H')}</code>
+- **E** → <code>{cipher.encode('E')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **O** → <code>{cipher.encode('O')}</code>
+
+## Rozluštění
+
+Postup se obrátí: v řádku se posouvá doleva, ve sloupci nahoru a u obdélníku se znovu zamění sloupce. Vložená výplňová písmena (`X`) zůstávají, protože je nelze od původních znaků spolehlivě odlišit.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Playfairova šifra na Wikipedii](https://en.wikipedia.org/wiki/Playfair_cipher)
+
+<PlayfairDemo />

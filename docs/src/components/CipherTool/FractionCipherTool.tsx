@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const CELL = 34;
 const GAP = 34;
@@ -15,6 +16,8 @@ const GROUPS: string[][] = [
 ];
 
 export default function FractionCipherTool() {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const width = GROUPS.length * GROUP_W + (GROUPS.length - 1) * GAP;
   const height = 120;
 
@@ -24,7 +27,7 @@ export default function FractionCipherTool() {
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 900 }}
       role="img"
-      aria-label="Fraction cipher table"
+      aria-label={isCzech ? 'Tabulka zlomků' : 'Fraction cipher table'}
     >
       {GROUPS.map((group, g) => {
         const x0 = g * (GROUP_W + GAP);

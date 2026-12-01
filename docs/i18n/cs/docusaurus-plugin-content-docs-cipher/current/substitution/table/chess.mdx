@@ -1,0 +1,53 @@
+---
+title: Šachy
+description: Převeďte písmena a číslice na souřadnice v tabulce.
+sidebar_position: 1
+hide_table_of_contents: true
+---
+
+import ChessCipherTool from '@site/src/components/CipherTool/ChessCipherTool';
+import ChessDemo from '@site/src/components/CipherDemo/ChessDemo';
+import { ChessCipher } from 'kidscipher';
+
+export const TABLE_SIZE = { rows: 8, cols: 8 };
+export const cipher = new ChessCipher(TABLE_SIZE.cols, TABLE_SIZE.rows);
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Šachy
+
+Tabulka má řádky označené písmeny a sloupce čísly. Abeceda se opakuje, aby vyplnila celou mřížku.
+
+Šifra podporuje rozšířenou abecedu **A–Z a 0–9** (36 znaků).
+
+<div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
+  <ChessCipherTool />
+</div>
+
+## Zašifrování
+
+1. Najděte znak v tabulce.
+2. Zapište označení jeho řádku a sloupce.
+3. Opakujte pro každý znak.
+
+- **H** → <code>{cipher.encode('H')}</code>
+- **E** → <code>{cipher.encode('E')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **O** → <code>{cipher.encode('O')}</code>
+
+## Rozluštění
+
+1. Rozdělte text na souřadnice.
+2. Každou souřadnici najděte v tabulce.
+3. Přečtěte odpovídající znak.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+<ChessDemo />

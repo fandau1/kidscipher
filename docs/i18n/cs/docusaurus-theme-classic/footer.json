@@ -1,0 +1,50 @@
+{
+  "link.title.Documentation": {
+    "message": "Dokumentace",
+    "description": "The title of the footer links column with title=Documentation in the footer"
+  },
+  "link.title.Resources": {
+    "message": "Zdroje",
+    "description": "The title of the footer links column with title=Resources in the footer"
+  },
+  "link.title.More": {
+    "message": "Další",
+    "description": "The title of the footer links column with title=More in the footer"
+  },
+  "link.item.label.Getting Started": {
+    "message": "Začínáme",
+    "description": "The label of footer link with label=Getting Started linking to /api/intro"
+  },
+  "link.item.label.Caesar Cipher": {
+    "message": "Caesarova šifra",
+    "description": "The label of footer link with label=Caesar Cipher linking to /cipher/substitution/shift/alphabet"
+  },
+  "link.item.label.Contributing": {
+    "message": "Přispívání",
+    "description": "The label of footer link with label=Contributing linking to /api/contribute"
+  },
+  "link.item.label.npm Package": {
+    "message": "Balíček npm",
+    "description": "The label of footer link with label=npm Package linking to https://www.npmjs.com/package/kidscipher"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/fandau1/kidscipher"
+  },
+  "link.item.label.License (MIT)": {
+    "message": "Licence (MIT)",
+    "description": "The label of footer link with label=License (MIT) linking to https://github.com/fandau1/kidscipher/blob/main/LICENSE"
+  },
+  "link.item.label.Report Issues": {
+    "message": "Nahlásit problém",
+    "description": "The label of footer link with label=Report Issues linking to https://github.com/fandau1/kidscipher/issues"
+  },
+  "link.item.label.Request Features": {
+    "message": "Navrhnout funkci",
+    "description": "The label of footer link with label=Request Features linking to https://github.com/fandau1/kidscipher/issues/new"
+  },
+  "copyright": {
+    "message": "© Kidscipher. Všechna práva vyhrazena.",
+    "description": "The footer copyright"
+  }
+}

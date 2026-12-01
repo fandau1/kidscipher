@@ -1,0 +1,63 @@
+---
+title: Morseova abeceda
+description: Převeďte text na tečky a čárky a zpět.
+sidebar_position: 7
+hide_table_of_contents: true
+---
+
+import { MorseCodeCipher } from 'kidscipher';
+import MorseCodeDemo from '@site/src/components/CipherDemo/MorseCodeDemo';
+import MorseAlphabetGallery from '@site/src/components/CipherTool/MorseAlphabetGallery';
+
+export const cipher = new MorseCodeCipher();
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Morseova abeceda
+
+Morseova abeceda zapisuje písmena a číslice pomocí teček (`.`) a čárek (`-`). Text můžete převést oběma směry.
+
+## Varianty
+
+Vyberte variantu:
+
+<MorseAlphabetGallery />
+
+## Historie
+
+Samuel Morse a Alfred Vail vytvořili soustavu teček a čárek pro telegraf. První veřejnou zprávu odeslali v roce 1844.
+
+## Zašifrování
+
+Každé písmeno, číslice a některá interpunkční znaménka mají vlastní kombinaci teček a čárek.
+
+- **H** → `....`
+- **E** → `.`
+- **L** → `.-..`
+- **O** → `---`
+- **Mezera** → `/` (lomítko odděluje slova)
+
+Zpráva „HELLO WORLD“ se tak změní na posloupnost teček a čárek.
+
+## Rozluštění
+
+1. Rozdělte zápis na jednotlivé skupiny podle mezer.
+2. Každou kombinaci teček a čárek vyhledejte v tabulce Morseovy abecedy.
+3. Písmena spojte do slov; lomítko označuje mezeru mezi slovy.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Morseova abeceda:** <code>{exampleEncoded}</code>
+
+**Rozluštěný text:** <code>{exampleDecoded}</code>
+
+## Odkazy
+
+- [Morseova abeceda na Wikipedii](https://en.wikipedia.org/wiki/Morse_code)
+
+## Vyzkoušejte
+
+<MorseCodeDemo />

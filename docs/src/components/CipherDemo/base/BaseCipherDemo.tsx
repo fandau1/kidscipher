@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Cipher from '../../../../../dist/types/cipher/Cipher';
 import styles from './CipherDemo.module.css';
 
@@ -17,12 +18,17 @@ export default function BaseCipherDemo({
   cipherConfiguration,
   encodeOptions,
   decodeOptions,
-  defaultValue = 'The quick brown fox jumps over the lazy dog',
+  defaultValue,
 }: BaseDemoProps) {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
+  const initialValue =
+    defaultValue ??
+    (isCzech ? 'Tajna zprava' : 'The quick brown fox jumps over the lazy dog');
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
-  const [input, setInput] = useState(defaultValue);
+  const [input, setInput] = useState(initialValue);
   const [output, setOutput] = useState(() =>
-    safeTransform(defaultValue, 'encode'),
+    safeTransform(initialValue, 'encode'),
   );
 
   // unified encode/decode logic
@@ -43,7 +49,9 @@ export default function BaseCipherDemo({
             ...decodeOptions,
           });
     } catch {
-      return '⚠️ Error during transformation';
+      return isCzech
+        ? '⚠️ Při převodu došlo k chybě.'
+        : '⚠️ Error during transformation';
     }
   }
 
@@ -78,12 +86,14 @@ export default function BaseCipherDemo({
             if (mode === 'decode') handleSwitchMode();
           }}
         >
-          Encode
+          {isCzech ? 'Zašifrovat' : 'Encode'}
         </button>
         <button
           className={styles.swapButton}
           onClick={handleSwitchMode}
-          title="Swap encode/decode"
+          title={
+            isCzech ? 'Prohodit zašifrování a rozluštění' : 'Swap encode/decode'
+          }
         >
           <svg
             width="20"
@@ -102,7 +112,7 @@ export default function BaseCipherDemo({
             if (mode === 'encode') handleSwitchMode();
           }}
         >
-          Decode
+          {isCzech ? 'Rozluštit' : 'Decode'}
         </button>
       </div>
 
@@ -110,13 +120,25 @@ export default function BaseCipherDemo({
       <div className={styles.ioSection}>
         <div className={styles.ioPanel}>
           <label className={styles.ioLabel}>
-            {mode === 'encode' ? 'Plain Text' : 'Cipher Text'}
+            {mode === 'encode'
+              ? isCzech
+                ? 'Původní text'
+                : 'Plain Text'
+              : isCzech
+                ? 'Zašifrovaný text'
+                : 'Cipher Text'}
           </label>
           <textarea
             value={input}
             onChange={(e) => handleTransform(e.target.value)}
             placeholder={
-              mode === 'encode' ? 'Enter plain text...' : 'Enter cipher text...'
+              mode === 'encode'
+                ? isCzech
+                  ? 'Zadejte text k zašifrování...'
+                  : 'Enter plain text...'
+                : isCzech
+                  ? 'Zadejte text k rozluštění...'
+                  : 'Enter cipher text...'
             }
             className={`${styles.ioTextarea} ${mode === 'decode' ? styles.cipherFont : ''}`}
           />
@@ -124,11 +146,21 @@ export default function BaseCipherDemo({
 
         <div className={styles.ioPanel}>
           <label className={styles.ioLabel}>
-            {mode === 'encode' ? 'Cipher Text' : 'Plain Text'}
+            {mode === 'encode'
+              ? isCzech
+                ? 'Zašifrovaný text'
+                : 'Cipher Text'
+              : isCzech
+                ? 'Původní text'
+                : 'Plain Text'}
           </label>
           <textarea
             value={output}
-            placeholder="Result will appear here..."
+            placeholder={
+              isCzech
+                ? 'Zde se zobrazí výsledek...'
+                : 'Result will appear here...'
+            }
             className={`${styles.ioTextarea} ${mode === 'encode' ? styles.cipherFont : ''}`}
           />
         </div>

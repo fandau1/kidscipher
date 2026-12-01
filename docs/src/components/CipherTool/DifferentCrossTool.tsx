@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const CELL_W = 58;
 const CELL_H = 50;
@@ -9,9 +10,33 @@ const DOUBLE_DIVIDER = 5;
 const DOUBLE_OFFSET = 4;
 
 const DEFAULT_ALPHABET = [
-  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'CH',
-  'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q',
-  'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+  'A',
+  'B',
+  'C',
+  'D',
+  'E',
+  'F',
+  'G',
+  'H',
+  'CH',
+  'I',
+  'J',
+  'K',
+  'L',
+  'M',
+  'N',
+  'O',
+  'P',
+  'Q',
+  'R',
+  'S',
+  'T',
+  'U',
+  'V',
+  'W',
+  'X',
+  'Y',
+  'Z',
 ];
 
 type CrossToolProps = { alphabet?: string[] };
@@ -19,6 +44,8 @@ type CrossToolProps = { alphabet?: string[] };
 export default function DifferentCrossTool({
   alphabet = DEFAULT_ALPHABET,
 }: CrossToolProps) {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const letters =
     alphabet.length === DEFAULT_ALPHABET.length ? alphabet : DEFAULT_ALPHABET;
   const width = COLS * CELL_W;
@@ -30,7 +57,9 @@ export default function DifferentCrossTool({
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 620 }}
       role="img"
-      aria-label="Different cross cipher grid"
+      aria-label={
+        isCzech ? 'Mřížka křížové šifry' : 'Different cross cipher grid'
+      }
     >
       <g stroke="currentColor" strokeWidth={TOOL_STROKE}>
         {Array.from({ length: ROWS - 1 }, (_, i) => (

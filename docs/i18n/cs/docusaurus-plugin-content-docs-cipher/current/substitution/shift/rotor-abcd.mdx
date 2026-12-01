@@ -1,0 +1,51 @@
+---
+title: Tři abecední kotouče
+description: Zašifrujte text pomocí tří otočných abecedních koleček.
+sidebar_position: 4
+hide_table_of_contents: true
+---
+
+import { ShiftRotorABCDCipher } from 'kidscipher';
+import ShiftRotorABCDDemo from '@site/src/components/CipherDemo/ShiftRotorABCDDemo';
+import ShiftABCDCipherTool from '@site/src/components/CipherTool/ShiftABCDCipherTool';
+
+export const cipher = new ShiftRotorABCDCipher([9, 3, 0]);
+export const exampleInput = 'hello world';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Tři abecední kotouče
+
+Šifra používá tři soustředná kolečka (malé, střední a velké). Jejich nastavení určuje převod písmen.
+
+<ShiftABCDCipherTool />
+
+## Zašifrování
+
+1. Najděte písmeno na vnějším kruhu.
+2. Přečtěte odpovídající znaky na vnitřních kolečkách.
+3. Použijte jejich kombinaci jako šifrový znak.
+
+Příklad pro posun malého kolečka **9**, středního **3** a velkého **0**:
+
+- **H** → malé: `B`, střední: `D`, velké: `D` → <code>{cipher.encode('H')}</code>
+- **E** → malé: `B`, střední: `C`, velké: `A` → <code>{cipher.encode('E')}</code>
+- **L** → malé: `C`, střední: `A`, velké: `D` → <code>{cipher.encode('L')}</code>
+- **L** → malé: `C`, střední: `A`, velké: `D` → <code>{cipher.encode('L')}</code>
+- **O** → malé: `C`, střední: `B`, velké: `C` → <code>{cipher.encode('O')}</code>
+
+## Rozluštění
+
+Použijte stejné nastavení koleček jako při zašifrování. Podle šifrového znaku najděte shodnou polohu a přečtěte písmeno na vnějším kruhu.
+
+## Příklad
+
+Posun: malé **9**, střední **3**, velké **0**
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+<ShiftRotorABCDDemo />

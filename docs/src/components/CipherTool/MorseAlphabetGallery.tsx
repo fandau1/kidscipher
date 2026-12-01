@@ -1,23 +1,32 @@
 import React, { useMemo, useState } from 'react';
 import { MorseCodeCipher } from 'kidscipher';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 // Human-friendly metadata (small, stable)
 const ALPHABET_META = {
   intl: {
     name: 'International (ITU) Morse [intl]',
     description: 'Standard international Morse code (A–Z, 0–9).',
+    nameCs: 'Mezinárodní (ITU) [intl]',
+    descriptionCs: 'Standardní mezinárodní Morseova abeceda (A–Z, 0–9).',
   },
   cs: {
     name: 'Czech / Slovak [cs]',
     description: 'International Morse with the special digraph CH.',
+    nameCs: 'Česká / slovenská [cs]',
+    descriptionCs: 'Mezinárodní Morseova abeceda se zvláštním znakem CH.',
   },
   de: {
     name: 'German [de]',
     description: 'Adds umlauts and ß.',
+    nameCs: 'Německá [de]',
+    descriptionCs: 'Obsahuje přehlásky a znak ß.',
   },
   es: {
     name: 'Spanish [es]',
     description: 'Adds Ñ.',
+    nameCs: 'Španělská [es]',
+    descriptionCs: 'Obsahuje také znak Ñ.',
   },
 };
 
@@ -36,8 +45,9 @@ function renderMorse(code) {
     ));
 }
 
-function AlphabetShowcase({ alphabetKey }) {
+function AlphabetShowcase({ alphabetKey, isCzech }) {
   const alphabet = MorseCodeCipher.ALPHABETS[alphabetKey];
+  const alphabetMeta = ALPHABET_META[alphabetKey];
 
   const entries = useMemo(() => {
     return Object.entries(alphabet).sort(([a], [b]) => a.localeCompare(b));
@@ -52,15 +62,15 @@ function AlphabetShowcase({ alphabetKey }) {
   return (
     <div className="card shadow--md">
       <div className="card__header">
-        <h3>{ALPHABET_META[alphabetKey].name}</h3>
+        <h3>{isCzech ? alphabetMeta.nameCs : alphabetMeta.name}</h3>
       </div>
 
       <div className="card__body">
-        <p>{ALPHABET_META[alphabetKey].description}</p>
+        <p>{isCzech ? alphabetMeta.descriptionCs : alphabetMeta.description}</p>
 
         <p>
-          <strong>Extra symbols:</strong>{' '}
-          {extras.length > 0 ? extras.join(', ') : 'none'}
+          <strong>{isCzech ? 'Další znaky:' : 'Extra symbols:'}</strong>{' '}
+          {extras.length > 0 ? extras.join(', ') : isCzech ? 'žádné' : 'none'}
         </p>
 
         <div
@@ -96,6 +106,8 @@ function AlphabetShowcase({ alphabetKey }) {
 }
 
 export default function MorseAlphabetGallery() {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const alphabetKeys = Object.keys(MorseCodeCipher.ALPHABETS);
   const [selected, setSelected] = useState(alphabetKeys[0]);
 
@@ -103,7 +115,7 @@ export default function MorseAlphabetGallery() {
     <section className="container margin-vert--lg">
       <div style={{ maxWidth: 360, marginBottom: '1rem' }}>
         <label className="margin-bottom--xs" htmlFor="alphabet-select">
-          Alphabet variant
+          {isCzech ? 'Varianta Morseovy abecedy' : 'Alphabet variant'}
         </label>
         <select
           id="alphabet-select"
@@ -113,13 +125,15 @@ export default function MorseAlphabetGallery() {
         >
           {alphabetKeys.map((key) => (
             <option key={key} value={key}>
-              {ALPHABET_META[key]?.name ?? key}
+              {isCzech
+                ? (ALPHABET_META[key]?.nameCs ?? key)
+                : (ALPHABET_META[key]?.name ?? key)}
             </option>
           ))}
         </select>
       </div>
 
-      <AlphabetShowcase alphabetKey={selected} />
+      <AlphabetShowcase alphabetKey={selected} isCzech={isCzech} />
     </section>
   );
 }

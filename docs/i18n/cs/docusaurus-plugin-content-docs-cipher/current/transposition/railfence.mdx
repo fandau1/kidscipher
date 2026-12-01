@@ -1,0 +1,65 @@
+---
+title: Plotová šifra (cik-cak šifra)
+description: Zapište text cikcak do řádků a změňte pořadí písmen.
+sidebar_position: 1
+hide_table_of_contents: true
+---
+
+import { RailFenceCipher } from 'kidscipher';
+import RailFenceDemo from '@site/src/components/CipherDemo/RailFenceDemo';
+
+export const cipher = new RailFenceCipher(3);
+export const exampleInput = 'MEET ME AT THE OLD BRIDGE AT NOON.';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Plotová šifra (cik-cak šifra)
+
+Písmena se nemění, pouze jejich pořadí. Text se zapíše cikcak do několika řádků a potom se čte po řádcích.
+
+Do šifry vstupují pouze písmena. **Mezery a interpunkce se vynechávají**, takže je rozluštěný text neobsahuje a původní hranice slov nelze obnovit.
+
+## Zašifrování
+
+1. Písmena zprávy zapisujte cikcak přes počet řádků určený parametrem `rails`.
+2. Řádky přečtěte postupně shora dolů.
+
+Pro text `MEET ME AT THE OLD BRIDGE AT NOON.` a 3 řádky:
+
+```text
+M...M...T...L...I...A...O.
+.E.T.E.T.H.O.D.R.D.E.T.O.N
+..E...A...E...B...G...N...
+```
+
+**Vstup:** <code>{exampleInput}</code>
+
+**Zašifrováno:** <code>{exampleEncoded}</code>
+
+**Rozluštěno:** <code>{exampleDecoded}</code>
+
+Rozluštěný text neobsahuje mezery ani interpunkci, protože nebyly součástí zápisu do kolejí.
+
+## Rozluštění
+
+Při rozluštění je potřeba znát počet písmen v každé koleji. Nakreslete stejný cikcak podle délky zašifrovaného textu, spočítejte písmena v řádcích, zleva doprava řádky vyplňte a přečtěte znaky cikcak.
+
+Zašifrovaný text výše má 26 písmen. Při 3 kolejích připadne **7 písmen do prvního řádku, 13 do druhého a 6 do třetího**:
+
+```text
+řádek 1: M M T L I A O
+řádek 2: E T E T H O D R D E T O N
+řádek 3: E A E B G N
+```
+
+Po rozdělení textu na tyto části a zapsání do řádků se cikcak čtením obnoví `MEETMEATTHEOLDBRIDGEATNOON`.
+
+## Nastavení
+
+- `new RailFenceCipher(rails)` – počet řádků, výchozí hodnota je `3`.
+
+<RailFenceDemo />
+
+## Odkazy
+
+- [Plotová šifra na Wikipedii](https://en.wikipedia.org/wiki/Rail_fence_cipher)

@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const CELL = 40;
 const GRID_SIZE = 3 * CELL;
@@ -8,10 +9,32 @@ const DOT_MARGIN = 30;
 const DOT_RADIUS = 5;
 
 const DEFAULT_ALPHABET = [
-  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I',
-  'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R',
-  'S', 'T', 'U', 'V',
-  'W', 'X', 'Y', 'Z',
+  'A',
+  'B',
+  'C',
+  'D',
+  'E',
+  'F',
+  'G',
+  'H',
+  'I',
+  'J',
+  'K',
+  'L',
+  'M',
+  'N',
+  'O',
+  'P',
+  'Q',
+  'R',
+  'S',
+  'T',
+  'U',
+  'V',
+  'W',
+  'X',
+  'Y',
+  'Z',
 ];
 
 type CrossToolProps = { alphabet?: string[] };
@@ -107,6 +130,8 @@ function Rhombus({ x0, letters }: { x0: number; letters: string[] }) {
 export default function SmallCrossTool({
   alphabet = DEFAULT_ALPHABET,
 }: CrossToolProps) {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const letters =
     alphabet.length === DEFAULT_ALPHABET.length ? alphabet : DEFAULT_ALPHABET;
 
@@ -123,7 +148,9 @@ export default function SmallCrossTool({
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 620 }}
       role="img"
-      aria-label="Small cross / pigpen cipher grid"
+      aria-label={
+        isCzech ? 'Mřížka malého kříže' : 'Small cross / pigpen cipher grid'
+      }
     >
       <SquareGrid x0={g1x} grid={toRows(letters.slice(0, 9))} />
       <SquareGrid x0={g2x} grid={toRows(letters.slice(9, 18))} />

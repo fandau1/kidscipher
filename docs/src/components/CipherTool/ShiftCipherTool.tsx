@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import SubstitutionCipherWheel from '../SubstitutionCipherWheel/SubstitutionCipherWheel';
 import React from 'react';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const ShiftCipherTool = () => {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const [shift, setShift] = useState<number>(3);
   const alphabet: string[] = [
     'A',
@@ -48,7 +51,9 @@ const ShiftCipherTool = () => {
           gap: '0.5rem',
         }}
       >
-        <label htmlFor={uniqueId}>{`Shift (0-${alphabet.length - 1})`}</label>
+        <label htmlFor={uniqueId}>
+          {isCzech ? 'Posun' : 'Shift'} (0-{alphabet.length - 1})
+        </label>
         <input
           id={uniqueId}
           type="number"

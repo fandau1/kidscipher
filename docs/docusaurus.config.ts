@@ -16,7 +16,7 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://github.com',
+  url: 'https://fandau1.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/kidscipher/',
@@ -35,7 +35,7 @@ const config: Config = {
   // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'cs'],
   },
 
   // vypneme defaultní docs v preset classic
@@ -154,6 +154,10 @@ const config: Config = {
           position: 'right',
         },
         {
+          type: 'localeDropdown',
+          position: 'right',
+        },
+        {
           href: 'https://www.npmjs.com/package/kidscipher',
           label: 'npm',
           position: 'right',
@@ -176,8 +180,8 @@ const config: Config = {
               to: '/api/intro',
             },
             {
-              label: 'Cipher Types',
-              to: '/cipher/intro',
+              label: 'Caesar Cipher',
+              to: '/cipher/substitution/shift/alphabet',
             },
             {
               label: 'Contributing',

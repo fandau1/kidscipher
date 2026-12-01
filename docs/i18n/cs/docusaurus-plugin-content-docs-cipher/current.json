@@ -1,0 +1,26 @@
+{
+  "version.label": {
+    "message": "Vývojová verze",
+    "description": "The label for version current"
+  },
+  "sidebar.cipherSidebar.category.Substitution": {
+    "message": "Substituční šifry",
+    "description": "The label for category Substitution in sidebar cipherSidebar"
+  },
+  "sidebar.cipherSidebar.category.Cross": {
+    "message": "Křížové šifry",
+    "description": "The label for category Cross in sidebar cipherSidebar"
+  },
+  "sidebar.cipherSidebar.category.Shift": {
+    "message": "Posunové šifry",
+    "description": "The label for category Shift in sidebar cipherSidebar"
+  },
+  "sidebar.cipherSidebar.category.Table": {
+    "message": "Tabulkové šifry",
+    "description": "The label for category Table in sidebar cipherSidebar"
+  },
+  "sidebar.cipherSidebar.category.Transposition": {
+    "message": "Transpoziční šifry",
+    "description": "The label for category Transposition in sidebar cipherSidebar"
+  }
+}

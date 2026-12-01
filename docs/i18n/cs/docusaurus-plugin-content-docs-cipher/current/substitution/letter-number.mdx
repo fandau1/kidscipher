@@ -1,0 +1,57 @@
+---
+title: Číselná šifra (A1Z26)
+description: Převeďte písmena na jejich pořadová čísla v abecedě.
+sidebar_position: 9
+hide_table_of_contents: true
+---
+
+import { LetterNumberCipher } from 'kidscipher';
+import LetterNumberCipherDemo from '@site/src/components/CipherDemo/LetterNumberDemo';
+import LetterNumberCipherTool from '@site/src/components/CipherTool/LetterNumberCipherTool';
+
+export const cipher = new LetterNumberCipher();
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Číselná šifra (A1Z26)
+
+Každé písmeno nahradí jeho pořadové číslo v anglické abecedě: **A** je 1, **B** je 2 a **Z** je 26. Tato varianta se označuje také jako A1Z26.
+
+<LetterNumberCipherTool />
+
+## Zašifrování
+
+Každé písmeno nahraďte jeho pořadovým číslem. Čísla se oddělují například pomlčkou, aby šla při rozluštění snadno oddělit.
+
+- **H** → 8. písmeno → `8`
+- **E** → 5. písmeno → `5`
+- **L** → 12. písmeno → `12`
+- **O** → 15. písmeno → `15`
+- **W** → 23. písmeno → `23`
+
+## Rozluštění
+
+1. Rozdělte čísla podle oddělovače (`-`).
+2. Každé číslo převeďte zpět na odpovídající písmeno (1 = A, 2 = B, …, 26 = Z).
+3. Písmena spojte do původního textu.
+
+Mezera se obvykle zapisuje jako `0` nebo jako mezera mezi skupinami čísel.
+
+## Příklad
+
+**Text:** <code>{exampleInput}</code>
+
+**Zašifrovaný text:** <code>{exampleEncoded}</code>
+
+**Rozluštěný text:** <code>{exampleDecoded}</code>
+
+Například číslo `8` označuje osmé písmeno abecedy, tedy H.
+
+## Odkazy
+
+- [Šifra A1Z26 na dCode](https://www.dcode.fr/letter-number-cipher)
+
+## Vyzkoušejte
+
+<LetterNumberCipherDemo />

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fandau1.github.io/kidscipher/sitemap.xml
+Sitemap: https://fandau1.github.io/kidscipher/cs/sitemap.xml

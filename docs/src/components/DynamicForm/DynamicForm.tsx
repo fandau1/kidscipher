@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect, useState, useRef } from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { ArrayField } from './FormField/ArrayField';
 import { ArrayFixedField } from './FormField/ArrayFixedField';
 import { EnumField } from './FormField/EnumField';
@@ -40,6 +41,8 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
   onChange,
   enableJsonToggle = true,
 }) => {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const [values, setValues] = useState<Record<string, any>>({});
   const [mode, setMode] = useState<'gui' | 'json'>('gui');
   const [jsonText, setJsonText] = useState('{}');
@@ -124,10 +127,12 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
         setValues(parsed);
         onChange?.(parsed);
       } else {
-        setJsonError('JSON must be an object.');
+        setJsonError(
+          isCzech ? 'JSON musí obsahovat objekt.' : 'JSON must be an object.',
+        );
       }
     } catch {
-      setJsonError('Invalid JSON.');
+      setJsonError(isCzech ? 'Neplatný JSON.' : 'Invalid JSON.');
     }
   };
 
@@ -227,7 +232,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
             }
             onClick={() => setMode('gui')}
           >
-            GUI
+            {isCzech ? 'Formulář' : 'GUI'}
           </button>
           <button
             type="button"
@@ -245,16 +250,28 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
 
       {mode === 'gui' ? (
         <div className={styles.formGrid}>
-          {Object.entries(schema).map(([key, field]) => renderField(key, field))}
+          {Object.entries(schema).map(([key, field]) =>
+            renderField(key, field),
+          )}
         </div>
       ) : (
         <div className={styles.jsonEditorWrapper}>
           <BrowserOnly
-            fallback={<div className={styles.jsonLoading}>Editor loads in the browser…</div>}
+            fallback={
+              <div className={styles.jsonLoading}>
+                {isCzech
+                  ? 'Editor se načítá v prohlížeči…'
+                  : 'Editor loads in the browser…'}
+              </div>
+            }
           >
             {() => (
               <Suspense
-                fallback={<div className={styles.jsonLoading}>Loading editor…</div>}
+                fallback={
+                  <div className={styles.jsonLoading}>
+                    {isCzech ? 'Načítání editoru…' : 'Loading editor…'}
+                  </div>
+                }
               >
                 <JsonEditor value={jsonText} onChange={handleJsonChange} />
               </Suspense>

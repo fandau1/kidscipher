@@ -1,4 +1,5 @@
 import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const CELL = 44;
 const GAP = 40;
@@ -7,9 +8,33 @@ const GRID_COUNT = 3;
 const DOT_RADIUS = 5;
 
 const DEFAULT_ALPHABET = [
-  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'CH',
-  'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q',
-  'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+  'A',
+  'B',
+  'C',
+  'D',
+  'E',
+  'F',
+  'G',
+  'H',
+  'CH',
+  'I',
+  'J',
+  'K',
+  'L',
+  'M',
+  'N',
+  'O',
+  'P',
+  'Q',
+  'R',
+  'S',
+  'T',
+  'U',
+  'V',
+  'W',
+  'X',
+  'Y',
+  'Z',
 ];
 
 type CrossToolProps = { alphabet?: string[] };
@@ -17,6 +42,8 @@ type CrossToolProps = { alphabet?: string[] };
 export default function HebrewCrossTool({
   alphabet = DEFAULT_ALPHABET,
 }: CrossToolProps) {
+  const { i18n } = useDocusaurusContext();
+  const isCzech = i18n.currentLocale === 'cs';
   const letters =
     alphabet.length === DEFAULT_ALPHABET.length ? alphabet : DEFAULT_ALPHABET;
   const gridSize = 3 * CELL;
@@ -29,7 +56,7 @@ export default function HebrewCrossTool({
       width="100%"
       style={{ ...TOOL_SVG_STYLE, maxWidth: 520 }}
       role="img"
-      aria-label="Hebrew cross cipher grid"
+      aria-label={isCzech ? 'Mřížka hebrejštiny' : 'Hebrew cross cipher grid'}
     >
       {Array.from({ length: GRID_COUNT }, (_, g) => {
         const x0 = g * (gridSize + GAP);
@@ -78,7 +105,12 @@ export default function HebrewCrossTool({
               );
             })}
             {g === 1 && (
-              <circle cx={centerX} cy={dotY} r={DOT_RADIUS} fill="currentColor" />
+              <circle
+                cx={centerX}
+                cy={dotY}
+                r={DOT_RADIUS}
+                fill="currentColor"
+              />
             )}
             {g === 2 && (
               <>
