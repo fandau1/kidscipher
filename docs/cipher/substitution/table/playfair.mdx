@@ -1,0 +1,79 @@
+---
+title: Playfair
+sidebar_position: 3
+hide_table_of_contents: true
+---
+
+import { PlayfairCipher } from 'kidscipher';
+import PlayfairDemo from '@site/src/components/CipherDemo/PlayfairDemo';
+
+export const cipher = new PlayfairCipher('MONARCHY');
+export const exampleInput = 'HELLO WORLD';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+export const square = cipher.getKeySquare();
+
+# Playfair
+
+The **Playfair cipher** is a digraph substitution cipher: instead of replacing single letters, it replaces **pairs of letters**. The key is arranged into a 5×5 square, and each pair is transformed by moving inside that square. With the built-in alphabet `J` is merged with `I`; when you pass a custom alphabet, the `characterMap` option controls which characters are replaced or dropped (for example `{ J: 'I' }`).
+
+By default the cipher preserves word boundaries and encodes each word separately. Set `preserveWords: false` to encode the whole message as one continuous stream (classic Playfair).
+
+## Key square
+
+The key square is built from a keyword: unique letters of the keyword come first, then the rest of the alphabet.
+
+<table style={{ borderCollapse: 'collapse', margin: '1rem auto' }}>
+  <tbody>
+    {square.map((row, rowIndex) => (
+      <tr key={rowIndex}>
+        {row.map((cell, cellIndex) => (
+          <td
+            key={cellIndex}
+            style={{
+              border: '1px solid #999',
+              padding: '0.4rem 0.8rem',
+              textAlign: 'center',
+              fontWeight: 'bold',
+            }}
+          >
+            {cell}
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Encoding
+
+For every pair of letters:
+
+- **Same row** → replace each letter with the one to its right (wrapping around).
+- **Same column** → replace each letter with the one below it (wrapping around).
+- **Rectangle** → replace each letter with the one in its own row and the other column.
+
+A repeated letter inside a pair is split with a filler (default `X`), and an odd final letter is padded with the filler.
+
+- **H** → <code>{cipher.encode('H')}</code>
+- **E** → <code>{cipher.encode('E')}</code>
+- **L** → <code>{cipher.encode('L')}</code>
+- **O** → <code>{cipher.encode('O')}</code>
+
+## Decoding
+
+Decoding reverses the steps: same row moves left, same column moves up, and rectangles swap columns again. The inserted filler letters (`X`) remain in the decoded message because they cannot be distinguished from original ones.
+
+## Example
+
+**Input:** <code>{exampleInput}</code>
+
+**Encoded:** <code>{exampleEncoded}</code>
+
+**Decoded:** <code>{exampleDecoded}</code>
+
+#### Learn More
+
+- [Playfair cipher on Wikipedia](https://en.wikipedia.org/wiki/Playfair_cipher)
+
+<PlayfairDemo />

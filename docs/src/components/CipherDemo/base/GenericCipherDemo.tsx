@@ -31,6 +31,9 @@ export default function GenericCipherDemo({
   const decodeFields =
     schema.decode?.type === 'object' ? schema.decode.fields : {};
 
+  const hasEncodeOptions = Object.keys(encodeFields).length > 0;
+  const hasDecodeOptions = Object.keys(decodeFields).length > 0;
+
   const [constructorConfig, setConstructorConfig] = useState<
     Record<string, any>
   >({});
@@ -70,49 +73,55 @@ export default function GenericCipherDemo({
         </div>
       )}
 
-      <div className={styles.optionsGrid}>
-        <details className={styles.optionsPanel} open={isEncodeOpen}>
-          <summary
-            className={styles.optionsTitle}
-            onClick={(e) => {
-              e.preventDefault();
-              setIsEncodeOpen(!isEncodeOpen);
-            }}
-          >
-            <span>Encode Options</span>
-          </summary>
-          {isEncodeOpen && (
-            <div className={styles.optionsContent}>
-              <DynamicForm
-                schema={encodeFields}
-                values={encodeOptions}
-                onChange={setEncodeOptions}
-              />
-            </div>
+      {(hasEncodeOptions || hasDecodeOptions) && (
+        <div className={styles.optionsGrid}>
+          {hasEncodeOptions && (
+            <details className={styles.optionsPanel} open={isEncodeOpen}>
+              <summary
+                className={styles.optionsTitle}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsEncodeOpen(!isEncodeOpen);
+                }}
+              >
+                <span>Encode Options</span>
+              </summary>
+              {isEncodeOpen && (
+                <div className={styles.optionsContent}>
+                  <DynamicForm
+                    schema={encodeFields}
+                    values={encodeOptions}
+                    onChange={setEncodeOptions}
+                  />
+                </div>
+              )}
+            </details>
           )}
-        </details>
 
-        <details className={styles.optionsPanel} open={isDecodeOpen}>
-          <summary
-            className={styles.optionsTitle}
-            onClick={(e) => {
-              e.preventDefault();
-              setIsDecodeOpen(!isDecodeOpen);
-            }}
-          >
-            <span>Decode Options</span>
-          </summary>
-          {isDecodeOpen && (
-            <div className={styles.optionsContent}>
-              <DynamicForm
-                schema={decodeFields}
-                values={decodeOptions}
-                onChange={setDecodeOptions}
-              />
-            </div>
+          {hasDecodeOptions && (
+            <details className={styles.optionsPanel} open={isDecodeOpen}>
+              <summary
+                className={styles.optionsTitle}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsDecodeOpen(!isDecodeOpen);
+                }}
+              >
+                <span>Decode Options</span>
+              </summary>
+              {isDecodeOpen && (
+                <div className={styles.optionsContent}>
+                  <DynamicForm
+                    schema={decodeFields}
+                    values={decodeOptions}
+                    onChange={setDecodeOptions}
+                  />
+                </div>
+              )}
+            </details>
           )}
-        </details>
-      </div>
+        </div>
+      )}
 
       {cipherInstance && (
         <BaseCipherDemo

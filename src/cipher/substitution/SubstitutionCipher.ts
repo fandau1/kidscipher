@@ -1,6 +1,6 @@
-import Cipher from '../Cipher';
+import TokenCipher from '../TokenCipher';
 
-class SubstitutionCipher extends Cipher {
+class SubstitutionCipher extends TokenCipher {
   protected encodeMap: Record<string, string>;
   protected decodeMap: Record<string, string>;
 

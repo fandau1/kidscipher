@@ -1,0 +1,72 @@
+﻿---
+title: Rail fence
+sidebar_position: 1
+hide_table_of_contents: true
+---
+
+import { RailFenceCipher } from 'kidscipher';
+import RailFenceDemo from '@site/src/components/CipherDemo/RailFenceDemo';
+
+export const cipher = new RailFenceCipher(3);
+export const exampleInput = 'MEET ME AT THE OLD BRIDGE AT NOON.';
+export const exampleEncoded = cipher.encode(exampleInput);
+export const exampleDecoded = cipher.decode(exampleEncoded);
+
+# Rail fence
+
+The **Rail fence cipher** is a transposition cipher: it does not replace letters with other letters, it only **rearranges their positions**. The text is written in a zig-zag across a number of rails and then read row by row.
+
+Only letters take part in the cipher. **Spaces and punctuation are skipped**, and decoding returns the letters without them — the original word boundaries cannot be recovered.
+
+## Encoding
+
+1. Write the letters of the message along a zig-zag over `rails` rows (spaces and punctuation are skipped).
+2. Read the rows one by one from top to bottom.
+
+For `MEET ME AT THE OLD BRIDGE AT NOON.` with 3 rails:
+
+```text
+M...M...T...L...I...A...O.
+.E.T.E.T.H.O.D.R.D.E.T.O.N
+..E...A...E...B...G...N...
+```
+
+**Input:** <code>{exampleInput}</code>
+
+**Encoded:** <code>{exampleEncoded}</code>
+
+**Decoded:** <code>{exampleDecoded}</code>
+
+Notice that the decoded text has no spaces or punctuation, because they were never part of the fence.
+
+## Decoding
+
+Decoding is why it helps to **write the fence out**: before you can read the message back you have to know **how many letters land on each rail**. Draw the same zig-zag for the length of the ciphertext, count how many letters fall on each rail, then fill the rails in order and read along the zig-zag.
+
+The encoded text above has 26 letters, and with 3 rails the zig-zag puts **7 letters on the first rail, 13 on the second and 6 on the third**:
+
+```text
+rail 1: M M T L I A O
+rail 2: E T E T H O D R D E T O N
+rail 3: E A E B G N
+```
+
+Split the ciphertext into those chunks and write them on the rails, then read the letters in zig-zag order:
+
+```text
+M...M...T...L...I...A...O.
+.E.T.E.T.H.O.D.R.D.E.T.O.N
+..E...A...E...B...G...N...
+```
+
+Reading the zig-zag from left to right gives `MEETMEATTHEOLDBRIDGEATNOON` — the original letters, still without spaces and punctuation.
+
+## Options
+
+- `new RailFenceCipher(rails)` – number of rails (default `3`).
+
+<RailFenceDemo />
+
+#### Learn More
+
+- [Rail fence cipher on Wikipedia](https://en.wikipedia.org/wiki/Rail_fence_cipher)

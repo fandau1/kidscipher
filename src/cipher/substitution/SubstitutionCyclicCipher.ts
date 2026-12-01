@@ -1,7 +1,8 @@
 import { CipherOptions } from '../../core/cipher-options/CipherOptions';
-import Cipher, { CipherConfigurationsRecord } from '../Cipher';
+import { CipherConfigurationsRecord } from '../Cipher';
+import TokenCipher from '../TokenCipher';
 
-class SubstitutionCyclicCipher extends Cipher {
+class SubstitutionCyclicCipher extends TokenCipher {
   protected encodeMap: Record<string, string[]>;
   protected decodeMap: Record<string, string>;
   protected counters: Record<string, number>; // counter for each letter

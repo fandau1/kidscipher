@@ -56,7 +56,7 @@ The font allows you to render encoded text as graphical symbols (necesary only f
   - ✅ Fractions (need font)
   - ✅ Spider-Net Cipher
   - ✅ Chinese Cipher (need font)
-  - ❌ Playfair
+  - ✅ Playfair
   - ❌ Vigenere
   - ❌ Binary
   - ❌ Brail
@@ -66,7 +66,7 @@ The font allows you to render encoded text as graphical symbols (necesary only f
   - ❌ Route cipher (Hadovka)
   - ❌ Reverse Text
   - ❌ Word Reversal Cipher
-  - ❌ Rail fence
+  - ✅ Rail fence
   - ❌ Scytale
   - ❌ Anagram Cipher
 - Steganography ciphers
