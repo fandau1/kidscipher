@@ -1,8 +1,11 @@
+import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+
 const CELL = 40;
 const GRID_SIZE = 3 * CELL;
 const X_SIZE = 120;
 const GAP = 36;
 const DOT_MARGIN = 30;
+const DOT_RADIUS = 5;
 
 const DEFAULT_ALPHABET = [
   'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I',
@@ -11,14 +14,7 @@ const DEFAULT_ALPHABET = [
   'W', 'X', 'Y', 'Z',
 ];
 
-type CrossToolProps = {
-  /**
-   * Fixed-size alphabet (26 symbols) in order: grid A (9), grid B (9),
-   * X group [top, right, bottom, left] (4), second X group (4).
-   * Falls back to A–Z.
-   */
-  alphabet?: string[];
-};
+type CrossToolProps = { alphabet?: string[] };
 
 function toRows(flat: string[]): string[][] {
   return [flat.slice(0, 3), flat.slice(3, 6), flat.slice(6, 9)];
@@ -27,7 +23,7 @@ function toRows(flat: string[]): string[][] {
 function SquareGrid({ x0, grid }: { x0: number; grid: string[][] }) {
   return (
     <g>
-      <g stroke="currentColor" strokeWidth={3}>
+      <g stroke="currentColor" strokeWidth={TOOL_STROKE}>
         {[1, 2].map((i) => (
           <line
             key={`v-${i}`}
@@ -57,7 +53,7 @@ function SquareGrid({ x0, grid }: { x0: number; grid: string[][] }) {
             dominantBaseline="central"
             fill="currentColor"
             fontFamily="inherit"
-            fontSize={16}
+            fontSize={TOOL_FONT.md}
           >
             {letter}
           </text>
@@ -86,7 +82,7 @@ function Rhombus({ x0, letters }: { x0: number; letters: string[] }) {
 
   return (
     <g>
-      <g stroke="currentColor" strokeWidth={3}>
+      <g stroke="currentColor" strokeWidth={TOOL_STROKE}>
         <line x1={x0} y1={0} x2={x0 + s} y2={s} />
         <line x1={x0 + s} y1={0} x2={x0} y2={s} />
       </g>
@@ -99,7 +95,7 @@ function Rhombus({ x0, letters }: { x0: number; letters: string[] }) {
           dominantBaseline="central"
           fill="currentColor"
           fontFamily="inherit"
-          fontSize={16}
+          fontSize={TOOL_FONT.md}
         >
           {p.letter}
         </text>
@@ -125,7 +121,7 @@ export default function SmallCrossTool({
     <svg
       viewBox={`0 0 ${width} ${height}`}
       width="100%"
-      style={{ maxWidth: 620 }}
+      style={{ ...TOOL_SVG_STYLE, maxWidth: 620 }}
       role="img"
       aria-label="Small cross / pigpen cipher grid"
     >
@@ -134,8 +130,18 @@ export default function SmallCrossTool({
       <Rhombus x0={g3x} letters={letters.slice(18, 22)} />
       <Rhombus x0={g4x} letters={letters.slice(22, 26)} />
 
-      <circle cx={g2x + GRID_SIZE / 2} cy={GRID_SIZE + 16} r={5} fill="currentColor" />
-      <circle cx={g4x + X_SIZE / 2} cy={X_SIZE + 16} r={5} fill="currentColor" />
+      <circle
+        cx={g2x + GRID_SIZE / 2}
+        cy={GRID_SIZE + 16}
+        r={DOT_RADIUS}
+        fill="currentColor"
+      />
+      <circle
+        cx={g4x + X_SIZE / 2}
+        cy={X_SIZE + 16}
+        r={DOT_RADIUS}
+        fill="currentColor"
+      />
     </svg>
   );
 }

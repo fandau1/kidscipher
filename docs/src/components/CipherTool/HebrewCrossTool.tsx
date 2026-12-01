@@ -1,7 +1,10 @@
+import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+
 const CELL = 44;
 const GAP = 40;
 const DOT_MARGIN = 30;
 const GRID_COUNT = 3;
+const DOT_RADIUS = 5;
 
 const DEFAULT_ALPHABET = [
   'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'CH',
@@ -9,10 +12,7 @@ const DEFAULT_ALPHABET = [
   'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
 ];
 
-type CrossToolProps = {
-  /** Fixed-size alphabet (27 symbols), row-major order. Falls back to A–Z + CH. */
-  alphabet?: string[];
-};
+type CrossToolProps = { alphabet?: string[] };
 
 export default function HebrewCrossTool({
   alphabet = DEFAULT_ALPHABET,
@@ -27,7 +27,7 @@ export default function HebrewCrossTool({
     <svg
       viewBox={`0 0 ${width} ${height}`}
       width="100%"
-      style={{ maxWidth: 520 }}
+      style={{ ...TOOL_SVG_STYLE, maxWidth: 520 }}
       role="img"
       aria-label="Hebrew cross cipher grid"
     >
@@ -39,7 +39,7 @@ export default function HebrewCrossTool({
 
         return (
           <g key={g}>
-            <g stroke="currentColor" strokeWidth={3}>
+            <g stroke="currentColor" strokeWidth={TOOL_STROKE}>
               {[1, 2].map((i) => (
                 <line
                   key={`v-${i}`}
@@ -71,19 +71,29 @@ export default function HebrewCrossTool({
                   dominantBaseline="central"
                   fill="currentColor"
                   fontFamily="inherit"
-                  fontSize={16}
+                  fontSize={TOOL_FONT.md}
                 >
                   {letter}
                 </text>
               );
             })}
             {g === 1 && (
-              <circle cx={centerX} cy={dotY} r={5} fill="currentColor" />
+              <circle cx={centerX} cy={dotY} r={DOT_RADIUS} fill="currentColor" />
             )}
             {g === 2 && (
               <>
-                <circle cx={centerX - 10} cy={dotY} r={5} fill="currentColor" />
-                <circle cx={centerX + 10} cy={dotY} r={5} fill="currentColor" />
+                <circle
+                  cx={centerX - 10}
+                  cy={dotY}
+                  r={DOT_RADIUS}
+                  fill="currentColor"
+                />
+                <circle
+                  cx={centerX + 10}
+                  cy={dotY}
+                  r={DOT_RADIUS}
+                  fill="currentColor"
+                />
               </>
             )}
           </g>

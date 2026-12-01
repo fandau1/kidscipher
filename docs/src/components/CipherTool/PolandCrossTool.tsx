@@ -1,3 +1,5 @@
+import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+
 const CELL_W = 58;
 const CELL_H = 50;
 const COLS = 9;
@@ -10,10 +12,7 @@ const DEFAULT_ALPHABET = [
   'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
 ];
 
-type CrossToolProps = {
-  /** Fixed-size alphabet (27 symbols), row-major order. Falls back to A–Z + CH. */
-  alphabet?: string[];
-};
+type CrossToolProps = { alphabet?: string[] };
 
 export default function PolandCrossTool({
   alphabet = DEFAULT_ALPHABET,
@@ -27,11 +26,11 @@ export default function PolandCrossTool({
     <svg
       viewBox={`0 0 ${width} ${height}`}
       width="100%"
-      style={{ maxWidth: 620 }}
+      style={{ ...TOOL_SVG_STYLE, maxWidth: 620 }}
       role="img"
       aria-label="Poland cross cipher grid"
     >
-      <g stroke="currentColor" strokeWidth={3}>
+      <g stroke="currentColor" strokeWidth={TOOL_STROKE}>
         {Array.from({ length: ROWS - 1 }, (_, i) => (
           <line
             key={`h-${i}`}
@@ -41,8 +40,6 @@ export default function PolandCrossTool({
             y2={(i + 1) * CELL_H}
           />
         ))}
-      </g>
-      <g stroke="currentColor" strokeWidth={3}>
         {DIVIDERS.map((c) => (
           <line
             key={`v-${c}`}
@@ -65,7 +62,7 @@ export default function PolandCrossTool({
             dominantBaseline="central"
             fill="currentColor"
             fontFamily="inherit"
-            fontSize={18}
+            fontSize={TOOL_FONT.md}
           >
             {letter}
           </text>

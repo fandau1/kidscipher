@@ -6,6 +6,7 @@ hide_table_of_contents: true
 
 import { PlayfairCipher } from 'kidscipher';
 import PlayfairDemo from '@site/src/components/CipherDemo/PlayfairDemo';
+import PlayfairCipherTool from '@site/src/components/CipherTool/PlayfairCipherTool';
 
 export const cipher = new PlayfairCipher('MONARCHY');
 export const exampleInput = 'HELLO WORLD';
@@ -23,27 +24,7 @@ By default the cipher preserves word boundaries and encodes each word separately
 
 The key square is built from a keyword: unique letters of the keyword come first, then the rest of the alphabet.
 
-<table style={{ borderCollapse: 'collapse', margin: '1rem auto' }}>
-  <tbody>
-    {square.map((row, rowIndex) => (
-      <tr key={rowIndex}>
-        {row.map((cell, cellIndex) => (
-          <td
-            key={cellIndex}
-            style={{
-              border: '1px solid #999',
-              padding: '0.4rem 0.8rem',
-              textAlign: 'center',
-              fontWeight: 'bold',
-            }}
-          >
-            {cell}
-          </td>
-        ))}
-      </tr>
-    ))}
-  </tbody>
-</table>
+<PlayfairCipherTool square={square} />
 
 ## Encoding
 

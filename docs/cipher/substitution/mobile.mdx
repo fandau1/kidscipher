@@ -6,6 +6,7 @@ hide_table_of_contents: true
 
 import { MobileCipher } from 'kidscipher';
 import MobileCipherDemo from '@site/src/components/CipherDemo/MobileCipherDemo';
+import MobileCipherTool from '@site/src/components/CipherTool/MobileCipherTool';
 
 export const cipher = new MobileCipher();
 export const exampleInput = 'HELLO WORLD';
@@ -17,14 +18,9 @@ export const exampleDecoded = cipher.decode(exampleEncoded);
 The **Mobile Cipher** lets you write messages using old-school mobile keypad codes. On old mobile phones (before smartphones), you had to press number keys multiple times to type letters. Each number key had 3-4 letters assigned to it.
 
 <div style={{ textAlign: 'center' }}>
-  <img
-    src="/kidscipher/img/cipher/telephone-keypad.svg"
-    alt="Telephone T9 keypad"
-    style={{ width: '220px', height: 'auto' }}
-  />
+  <MobileCipherTool />
   <p style={{ fontSize: '0.9rem', color: '#666' }}>
-    A classic telephone keypad layout used for T9-style encoding. Source:
-    [Wikipedia](https://it.wikipedia.org/wiki/T9)
+    A classic telephone keypad layout used for T9-style encoding.
   </p>
 </div>
 

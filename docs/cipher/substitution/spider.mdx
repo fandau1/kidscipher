@@ -6,6 +6,7 @@ hide_table_of_contents: true
 
 import { SpiderCipher } from 'kidscipher';
 import SpiderCipherDemo from '@site/src/components/CipherDemo/SpiderCipherDemo';
+import SpiderCipherTool from '@site/src/components/CipherTool/SpiderCipherTool';
 
 export const cipher = new SpiderCipher();
 export const exampleInput = 'HELLO KENNY';
@@ -19,14 +20,9 @@ The **Spider Cipher** encodes text using a method inspired by classic **bifid/po
 Limitation is the alphabet does not contain letters: `Q` and `W`
 
 <div style={{ textAlign: 'center' }}>
-  <img
-    src="/kidscipher/img/cipher/spider-cipher.png"
-    alt="Spider cipher"
-    style={{ width: '400px', height: 'auto' }}
-  />
+  <SpiderCipherTool />
   <p style={{ fontSize: '0.9rem', color: '#666' }}>
-    Spider cipher tool. Source:
-    [Zoubek](https://www.zoubek.cz/homepage/sifry/index.html)
+    Spider cipher tool.
   </p>
 </div>
 

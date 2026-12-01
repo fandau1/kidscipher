@@ -1,9 +1,12 @@
+import { TOOL_FONT, TOOL_STROKE, TOOL_SVG_STYLE } from './toolStyle';
+
 const CELL_W = 58;
 const CELL_H = 50;
 const COLS = 9;
 const ROWS = 3;
 const SINGLE_DIVIDERS = [3, 7];
 const DOUBLE_DIVIDER = 5;
+const DOUBLE_OFFSET = 4;
 
 const DEFAULT_ALPHABET = [
   'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'CH',
@@ -11,10 +14,7 @@ const DEFAULT_ALPHABET = [
   'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
 ];
 
-type CrossToolProps = {
-  /** Fixed-size alphabet (27 symbols), row-major order. Falls back to A–Z + CH. */
-  alphabet?: string[];
-};
+type CrossToolProps = { alphabet?: string[] };
 
 export default function DifferentCrossTool({
   alphabet = DEFAULT_ALPHABET,
@@ -23,17 +23,16 @@ export default function DifferentCrossTool({
     alphabet.length === DEFAULT_ALPHABET.length ? alphabet : DEFAULT_ALPHABET;
   const width = COLS * CELL_W;
   const height = ROWS * CELL_H;
-  const offset = 4;
 
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
       width="100%"
-      style={{ maxWidth: 620 }}
+      style={{ ...TOOL_SVG_STYLE, maxWidth: 620 }}
       role="img"
       aria-label="Different cross cipher grid"
     >
-      <g stroke="currentColor" strokeWidth={3}>
+      <g stroke="currentColor" strokeWidth={TOOL_STROKE}>
         {Array.from({ length: ROWS - 1 }, (_, i) => (
           <line
             key={`h-${i}`}
@@ -43,8 +42,6 @@ export default function DifferentCrossTool({
             y2={(i + 1) * CELL_H}
           />
         ))}
-      </g>
-      <g stroke="currentColor" strokeWidth={3}>
         {SINGLE_DIVIDERS.map((c) => (
           <line
             key={`v-${c}`}
@@ -55,15 +52,15 @@ export default function DifferentCrossTool({
           />
         ))}
         <line
-          x1={DOUBLE_DIVIDER * CELL_W - offset}
+          x1={DOUBLE_DIVIDER * CELL_W - DOUBLE_OFFSET}
           y1={0}
-          x2={DOUBLE_DIVIDER * CELL_W - offset}
+          x2={DOUBLE_DIVIDER * CELL_W - DOUBLE_OFFSET}
           y2={height}
         />
         <line
-          x1={DOUBLE_DIVIDER * CELL_W + offset}
+          x1={DOUBLE_DIVIDER * CELL_W + DOUBLE_OFFSET}
           y1={0}
-          x2={DOUBLE_DIVIDER * CELL_W + offset}
+          x2={DOUBLE_DIVIDER * CELL_W + DOUBLE_OFFSET}
           y2={height}
         />
       </g>
@@ -79,7 +76,7 @@ export default function DifferentCrossTool({
             dominantBaseline="central"
             fill="currentColor"
             fontFamily="inherit"
-            fontSize={18}
+            fontSize={TOOL_FONT.md}
           >
             {letter}
           </text>

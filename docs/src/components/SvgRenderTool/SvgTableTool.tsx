@@ -1,3 +1,9 @@
+import {
+  TOOL_FONT,
+  TOOL_STROKE,
+  TOOL_SVG_STYLE,
+} from '../CipherTool/toolStyle';
+
 const SvgTableTool = ({
   topHeaders = [],
   leftHeaders = [],
@@ -11,27 +17,24 @@ const SvgTableTool = ({
   const height = headerHeight + leftHeaders.length * cellHeight;
 
   return (
-    <svg width={width} height={height}>
-      {/* axis lines */}
+    <svg width={width} height={height} style={TOOL_SVG_STYLE}>
       <line
         x1={headerWidth}
         y1={0}
         x2={headerWidth}
         y2={height}
-        stroke="#999"
-        strokeWidth={2}
+        stroke="currentColor"
+        strokeWidth={TOOL_STROKE}
       />
-
       <line
         x1={0}
         y1={headerHeight}
         x2={width}
         y2={headerHeight}
-        stroke="#999"
-        strokeWidth={2}
+        stroke="currentColor"
+        strokeWidth={TOOL_STROKE}
       />
 
-      {/* top headers */}
       {topHeaders.map((value, index) => (
         <text
           key={`top-${index}`}
@@ -39,12 +42,14 @@ const SvgTableTool = ({
           y={headerHeight / 2}
           textAnchor="middle"
           dominantBaseline="middle"
+          fill="currentColor"
+          fontFamily="inherit"
+          fontSize={TOOL_FONT.md}
         >
           {value}
         </text>
       ))}
 
-      {/* left headers */}
       {leftHeaders.map((value, index) => (
         <text
           key={`left-${index}`}
@@ -52,12 +57,14 @@ const SvgTableTool = ({
           y={headerHeight + index * cellHeight + cellHeight / 2}
           textAnchor="middle"
           dominantBaseline="middle"
+          fill="currentColor"
+          fontFamily="inherit"
+          fontSize={TOOL_FONT.md}
         >
           {value}
         </text>
       ))}
 
-      {/* content */}
       {cells.map((row, rowIndex) =>
         row.map((value, colIndex) => (
           <text
@@ -66,6 +73,9 @@ const SvgTableTool = ({
             y={headerHeight + rowIndex * cellHeight + cellHeight / 2}
             textAnchor="middle"
             dominantBaseline="middle"
+            fill="currentColor"
+            fontFamily="inherit"
+            fontSize={TOOL_FONT.md}
           >
             {value}
           </text>

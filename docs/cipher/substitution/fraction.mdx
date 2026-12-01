@@ -7,6 +7,7 @@ hide_table_of_contents: true
 import { FractionCipher } from 'kidscipher';
 import FractionCipherDemo from '@site/src/components/CipherDemo/FractionCipherDemo';
 import GlyphAlphabetRender from '@site/src/components/GlyphRender/GlyphAlphabetRender';
+import FractionCipherTool from '@site/src/components/CipherTool/FractionCipherTool';
 
 export const cipher = new FractionCipher();
 export const exampleInput = 'HELLO';
@@ -20,11 +21,7 @@ The **Fraction Cipher** encodes text using **mathematical fractions**, where eac
 Limitation is the alphabet does not contain letter: `W`
 
 <div style={{ textAlign: 'center' }}>
-  <img
-    src="/kidscipher/img/cipher/fractions.png"
-    alt="Fraction tool"
-    style={{ width: '560px', height: 'auto' }}
-  />
+  <FractionCipherTool />
   <p style={{ fontSize: '0.9rem', color: '#666' }}>
     Fraction encode/decode tool
   </p>

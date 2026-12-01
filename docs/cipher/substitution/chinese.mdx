@@ -5,6 +5,7 @@ hide_table_of_contents: true
 ---
 
 import ChineseDemo from '@site/src/components/CipherDemo/ChineseDemo';
+import ChineseCipherTool from '@site/src/components/CipherTool/ChineseCipherTool';
 import { ChineseCipher } from 'kidscipher';
 
 export const cipher = new ChineseCipher();
@@ -21,14 +22,9 @@ Just like other grid-based ciphers, the alphabet is arranged in a table with row
 Limitation is the alphabet does not contain letter: `Q`
 
 <div style={{ textAlign: 'center' }}>
-  <img
-    src="/kidscipher/img/cipher/chinese-q.png"
-    alt="Chinese tool"
-    style={{ width: '250px', height: 'auto' }}
-  />
+  <ChineseCipherTool />
   <p style={{ fontSize: '0.9rem', color: '#666' }}>
-    Chinese table for encoding and decoding. Source: [Magazin
-    Mensa](https://magazin.mensa.cz/nebojte-se-sifrovani-iv-cinstina-a-pavucina/)
+    Chinese table for encoding and decoding. 
   </p>
 </div>
 

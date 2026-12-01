@@ -6,6 +6,7 @@ hide_table_of_contents: true
 
 import { AtbashCipher } from 'kidscipher';
 import AtbashDemo from '@site/src/components/CipherDemo/AtbashDemo';
+import AtbashCipherTool from '@site/src/components/CipherTool/AtbashCipherTool';
 
 export const cipher = new AtbashCipher();
 export const exampleInput = 'HELLO WORLD';
@@ -16,9 +17,7 @@ export const exampleDecoded = cipher.decode(exampleEncoded);
 
 The **Atbash cipher** is one of the oldest substitution ciphers: it swaps each letter with its mirror image in the alphabet. `A` becomes `Z`, `B` becomes `Y`, `C` becomes `X`, and so on. Because the alphabet is simply reversed, the very same rule both encodes and decodes a message.
 
-| Plain  | A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z |
-| :----- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| Cipher | Z | Y | X | W | V | U | T | S | R | Q | P | O | N | M | L | K | J | I | H | G | F | E | D | C | B | A |
+<AtbashCipherTool />
 
 Only letters take part in the cipher. **Spaces are kept, punctuation is dropped**, and letters are not case sensitive.
 

@@ -6,7 +6,7 @@ hide_table_of_contents: true
 
 import { LetterNumberCipher } from 'kidscipher';
 import LetterNumberCipherDemo from '@site/src/components/CipherDemo/LetterNumberDemo';
-import GlyphAlphabetRender from '@site/src/components/GlyphRender/GlyphAlphabetRender';
+import LetterNumberCipherTool from '@site/src/components/CipherTool/LetterNumberCipherTool';
 
 export const cipher = new LetterNumberCipher();
 export const exampleInput = 'HELLO WORLD';
@@ -17,7 +17,7 @@ export const exampleDecoded = cipher.decode(exampleEncoded);
 
 The Letter _Number Cipher_ (also known as _A1Z26 Cipher_) is one of the simplest substitution ciphers. The idea is straightforward — every letter in the alphabet is replaced by its position number. **A** becomes **1**, **B** becomes **2**, and so on, all the way to **Z**, which becomes **26**.
 
-<GlyphAlphabetRender map={LetterNumberCipher.ALPHABET} />
+<LetterNumberCipherTool />
 
 ---
 
