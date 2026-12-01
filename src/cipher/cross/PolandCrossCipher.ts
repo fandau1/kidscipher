@@ -32,8 +32,27 @@ class PolandCrossCipher extends SubstitutionCipher {
     Z: KidscipherGlyphs.POLAND_CROSS_Z,
   };
 
-  constructor() {
-    super(PolandCrossCipher.POLAND_CROSS_MAP);
+  /**
+   * @param alphabet Fixed-size alphabet (27 symbols by default: A–Z + CH)
+   * mapped to the cross glyphs in order.
+   */
+  constructor(
+    alphabet: string[] = Object.keys(PolandCrossCipher.POLAND_CROSS_MAP),
+  ) {
+    const glyphs = Object.values(PolandCrossCipher.POLAND_CROSS_MAP);
+
+    if (alphabet.length !== glyphs.length) {
+      throw new Error(
+        `Poland cross alphabet must have ${glyphs.length} symbols, got ${alphabet.length}`,
+      );
+    }
+
+    const map: Record<string, string> = {};
+    alphabet.forEach((symbol, index) => {
+      map[symbol] = glyphs[index];
+    });
+
+    super(map);
   }
 }
 

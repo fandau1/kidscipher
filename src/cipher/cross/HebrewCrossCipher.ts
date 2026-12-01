@@ -32,8 +32,27 @@ class HebrewCrossCipher extends SubstitutionCipher {
     Z: KidscipherGlyphs.HEBREW_CROSS_Z,
   };
 
-  constructor() {
-    super(HebrewCrossCipher.HEBREW_CROSS_MAP);
+  /**
+   * @param alphabet Fixed-size alphabet (27 symbols by default: A–Z + CH)
+   * mapped to the cross glyphs in order.
+   */
+  constructor(
+    alphabet: string[] = Object.keys(HebrewCrossCipher.HEBREW_CROSS_MAP),
+  ) {
+    const glyphs = Object.values(HebrewCrossCipher.HEBREW_CROSS_MAP);
+
+    if (alphabet.length !== glyphs.length) {
+      throw new Error(
+        `Hebrew cross alphabet must have ${glyphs.length} symbols, got ${alphabet.length}`,
+      );
+    }
+
+    const map: Record<string, string> = {};
+    alphabet.forEach((symbol, index) => {
+      map[symbol] = glyphs[index];
+    });
+
+    super(map);
   }
 }
 

@@ -32,8 +32,27 @@ class DifferentCrossCipher extends SubstitutionCipher {
     Z: KidscipherGlyphs.DIFFERENT_CROSS_Z,
   };
 
-  constructor() {
-    super(DifferentCrossCipher.DIFFERENT_CROSS_MAP);
+  /**
+   * @param alphabet Fixed-size alphabet (27 symbols by default: A–Z + CH)
+   * mapped to the cross glyphs in order.
+   */
+  constructor(
+    alphabet: string[] = Object.keys(DifferentCrossCipher.DIFFERENT_CROSS_MAP),
+  ) {
+    const glyphs = Object.values(DifferentCrossCipher.DIFFERENT_CROSS_MAP);
+
+    if (alphabet.length !== glyphs.length) {
+      throw new Error(
+        `Different cross alphabet must have ${glyphs.length} symbols, got ${alphabet.length}`,
+      );
+    }
+
+    const map: Record<string, string> = {};
+    alphabet.forEach((symbol, index) => {
+      map[symbol] = glyphs[index];
+    });
+
+    super(map);
   }
 }
 

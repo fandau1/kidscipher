@@ -31,8 +31,27 @@ class SmallCrossCipher extends SubstitutionCipher {
     Z: KidscipherGlyphs.SMALL_CROSS_Z,
   };
 
-  constructor() {
-    super(SmallCrossCipher.SMALL_CROSS_MAP);
+  /**
+   * @param alphabet Fixed-size alphabet (26 symbols by default: A–Z) mapped to
+   * the cross glyphs in order.
+   */
+  constructor(
+    alphabet: string[] = Object.keys(SmallCrossCipher.SMALL_CROSS_MAP),
+  ) {
+    const glyphs = Object.values(SmallCrossCipher.SMALL_CROSS_MAP);
+
+    if (alphabet.length !== glyphs.length) {
+      throw new Error(
+        `Small cross alphabet must have ${glyphs.length} symbols, got ${alphabet.length}`,
+      );
+    }
+
+    const map: Record<string, string> = {};
+    alphabet.forEach((symbol, index) => {
+      map[symbol] = glyphs[index];
+    });
+
+    super(map);
   }
 }
 

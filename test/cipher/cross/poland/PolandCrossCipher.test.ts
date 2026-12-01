@@ -71,4 +71,19 @@ describe('PolandCrossCipher', () => {
     });
     expect(decoded).toBe('A B K');
   });
+
+  it('should support a custom 27-symbol alphabet', () => {
+    const alphabet = Array.from({ length: 27 }, (_, i) => `X${i + 1}`);
+    const custom = new PolandCrossCipher(alphabet);
+
+    const encoded = custom.encode('X1X2');
+    expect(encoded).toBe(
+      KidscipherGlyphs.POLAND_CROSS_A + KidscipherGlyphs.POLAND_CROSS_B,
+    );
+    expect(custom.decode(encoded)).toBe('X1X2');
+  });
+
+  it('should reject a custom alphabet with the wrong length', () => {
+    expect(() => new PolandCrossCipher(['A', 'B'])).toThrowError(/27 symbols/);
+  });
 });
