@@ -226,7 +226,9 @@ const config: Config = {
     docs: {
       sidebar: {
         hideable: true,
-        autoCollapseCategories: true,
+        // Keep all opened categories expanded at the same time
+        // (default Docusaurus behaviour collapses siblings).
+        autoCollapseCategories: false,
       },
     },
   } satisfies Preset.ThemeConfig,
