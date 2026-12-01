@@ -6,6 +6,7 @@ hide_table_of_contents: true
 
 import { PolandCrossCipher } from 'kidscipher';
 import PolandCrossDemo from '@site/src/components/CipherDemo/PolandCrossDemo';
+import PolandCrossTool from '@site/src/components/CipherTool/PolandCrossTool';
 
 export const cipher = new PolandCrossCipher();
 export const exampleInput = 'HELLO WORLD';
@@ -17,14 +18,9 @@ export const exampleDecoded = cipher.decode(exampleEncoded);
 The **Cross Cipher** (also known as Polish Cross Cipher) is a simple substitution cipher that uses a cross-shaped grid pattern to encode messages. Each letter of the alphabet is assigned a unique position within the cross pattern, and letters are replaced by coordinates that describe their location in the grid.
 
 <div style={{ textAlign: 'center' }}>
-  <img
-    src="/kidscipher/img/cipher/cross-poland.png"
-    alt="Poland cipher"
-    style={{ width: '400px', height: 'auto' }}
-  />
+  <PolandCrossTool />
   <p style={{ fontSize: '0.9rem', color: '#666' }}>
-    Poland cross tool. Source: [Skaut
-    Lisak](https://skaut-lisak.cz/sifrator/sifra-velky-polsky-kriz/)
+    Poland cross tool.
   </p>
 </div>
 

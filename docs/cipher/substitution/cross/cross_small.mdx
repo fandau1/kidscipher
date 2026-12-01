@@ -6,6 +6,7 @@ hide_table_of_contents: true
 
 import { SmallCrossCipher } from 'kidscipher';
 import SmallCrossDemo from '@site/src/components/CipherDemo/SmallCrossDemo';
+import SmallCrossTool from '@site/src/components/CipherTool/SmallCrossTool';
 
 export const cipher = new SmallCrossCipher();
 export const exampleInput = 'HELLO WORLD';
@@ -17,14 +18,9 @@ export const exampleDecoded = cipher.decode(exampleEncoded);
 The **Small Cross Cipher** (also known as the **Pigpen Cipher** or **Masonic Cipher**) is a simple substitution cipher that replaces letters with symbols based on a grid or "pigpen" pattern. Each letter is assigned a unique symbol derived from portions of grids or X-shaped patterns.
 
 <div style={{ textAlign: 'center' }}>
-  <img
-    src="/kidscipher/img/cipher/small-cross.png"
-    alt="Pigpen cipher"
-    style={{ width: '550px', height: 'auto' }}
-  />
+  <SmallCrossTool />
   <p style={{ fontSize: '0.9rem', color: '#666' }}>
-    Pigpen cipher grid. Source: [Skaut
-    Lisak](https://skaut-lisak.cz/sifrator/sifra-maly-polsky-kriz/)
+    Pigpen cipher grid.
   </p>
 </div>
 

@@ -6,6 +6,7 @@ hide_table_of_contents: true
 
 import { DifferentCrossCipher } from 'kidscipher';
 import DifferentCrossDemo from '@site/src/components/CipherDemo/DifferentCrossDemo';
+import DifferentCrossTool from '@site/src/components/CipherTool/DifferentCrossTool';
 
 export const cipher = new DifferentCrossCipher();
 export const exampleInput = 'HELLO WORLD';
@@ -17,14 +18,9 @@ export const exampleDecoded = cipher.decode(exampleEncoded);
 The **Different Cross Cipher** is a substitution cipher that uses a unique cross-shaped grid pattern to encode messages. Each letter of the alphabet is assigned a specific position within the cross pattern, and letters are replaced by coordinates that describe their location in the grid.
 
 <div style={{ textAlign: 'center' }}>
-  <img
-    src="/kidscipher/img/cipher/cross-different.png"
-    alt="Different cross cipher"
-    style={{ width: '400px', height: 'auto' }}
-  />
+  <DifferentCrossTool />
   <p style={{ fontSize: '0.9rem', color: '#666' }}>
-    Different cross tool. Source:
-    [Beil](https://sifry.sourceforge.net/sff_kriz_jiny.html)
+    Different cross tool.
   </p>
 </div>
 
