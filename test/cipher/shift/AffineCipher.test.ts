@@ -29,4 +29,12 @@ describe('AffineCipher', () => {
 
     expect(affine.encode('HELLO')).toBe(new AtbashCipher().encode('HELLO'));
   });
+
+  it('should support a custom alphabet', () => {
+    const alphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
+    const cipher = new AffineCipher(3, 1, alphabet);
+
+    expect(cipher.encode('ABCDE')).toBe('BEHAD');
+    expect(cipher.decode('BEHAD')).toBe('ABCDE');
+  });
 });

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styles from '../FormField.module.css';
 
 interface ArrayFieldProps {
@@ -12,48 +12,40 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
   values,
   onChange,
 }) => {
-  const handleItemChange = (index: number, value: string) => {
-    const newValues = [...values];
-    newValues[index] = value;
-    onChange(newValues);
-  };
+  const [text, setText] = useState(() => JSON.stringify(values));
+  const internalChange = useRef(false);
 
-  const addItem = () => onChange([...values, '']);
-  const removeItem = (index: number) =>
-    onChange(values.filter((_, i) => i !== index));
+  useEffect(() => {
+    if (internalChange.current) {
+      internalChange.current = false;
+      return;
+    }
+    setText(JSON.stringify(values));
+  }, [values]);
+
+  const handleChange = (next: string) => {
+    setText(next);
+    try {
+      const parsed = JSON.parse(next);
+      if (Array.isArray(parsed) && parsed.every((i) => typeof i === 'string')) {
+        internalChange.current = true;
+        onChange(parsed);
+      }
+    } catch {
+      // keep editing invalid input
+    }
+  };
 
   return (
     <div className={styles.formField}>
       <label className={styles.formLabel}>{label}</label>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        {values.map((val, idx) => (
-          <div key={idx} style={{ display: 'flex', gap: '0.5rem' }}>
-            <input
-              type="text"
-              value={val}
-              onChange={(e) => handleItemChange(idx, e.target.value)}
-              className={styles.input}
-              style={{ flex: 1 }}
-            />
-            <button
-              type="button"
-              onClick={() => removeItem(idx)}
-              className={styles.switchButton}
-              style={{ minWidth: 'auto', padding: '0.5rem 0.75rem' }}
-            >
-              ✕
-            </button>
-          </div>
-        ))}
-        <button
-          type="button"
-          onClick={addItem}
-          className={styles.switchButton}
-          style={{ alignSelf: 'flex-start' }}
-        >
-          ➕ Add Item
-        </button>
-      </div>
+      <input
+        type="text"
+        value={text}
+        spellCheck={false}
+        className={styles.input}
+        onChange={(e) => handleChange(e.target.value)}
+      />
     </div>
   );
 };

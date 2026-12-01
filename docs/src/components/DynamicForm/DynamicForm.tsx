@@ -1,4 +1,5 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { lazy, Suspense, useEffect, useState, useRef } from 'react';
+import BrowserOnly from '@docusaurus/BrowserOnly';
 import { ArrayField } from './FormField/ArrayField';
 import { ArrayFixedField } from './FormField/ArrayFixedField';
 import { EnumField } from './FormField/EnumField';
@@ -6,6 +7,8 @@ import { NumberField } from './FormField/NumberField';
 import { StringField } from './FormField/StringField';
 import { BooleanField } from './FormField/BooleanField';
 import styles from './DynamicForm.module.css';
+
+const JsonEditor = lazy(() => import('./FormField/JsonEditor'));
 
 export type FieldSchema =
   | { type: 'string'; default?: string }
@@ -27,6 +30,7 @@ interface DynamicFormProps {
   path?: string;
   values?: Record<string, any>;
   onChange?: (values: Record<string, any>) => void;
+  enableJsonToggle?: boolean;
 }
 
 export const DynamicForm: React.FC<DynamicFormProps> = ({
@@ -34,8 +38,12 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
   path = '',
   values: externalValues,
   onChange,
+  enableJsonToggle = true,
 }) => {
   const [values, setValues] = useState<Record<string, any>>({});
+  const [mode, setMode] = useState<'gui' | 'json'>('gui');
+  const [jsonText, setJsonText] = useState('{}');
+  const [jsonError, setJsonError] = useState<string | null>(null);
   const initialized = useRef(false);
 
   const getDefaultValue = (field: FieldSchema) => {
@@ -99,6 +107,28 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
       onChange?.(newValues);
       return newValues;
     });
+  };
+
+  const openJson = () => {
+    setJsonText(JSON.stringify(values, null, 2));
+    setJsonError(null);
+    setMode('json');
+  };
+
+  const handleJsonChange = (text: string) => {
+    setJsonText(text);
+    try {
+      const parsed = JSON.parse(text);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        setJsonError(null);
+        setValues(parsed);
+        onChange?.(parsed);
+      } else {
+        setJsonError('JSON must be an object.');
+      }
+    } catch {
+      setJsonError('Invalid JSON.');
+    }
   };
 
   const renderField = (key: string, field: FieldSchema) => {
@@ -175,15 +205,64 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
               schema={field.fields}
               values={value ?? {}}
               onChange={(v) => handleChange(key, v)}
+              enableJsonToggle={false}
             />
           </div>
         );
     }
   };
 
+  const showToggle = enableJsonToggle && Object.keys(schema).length > 0;
+
   return (
-    <div className={styles.formGrid}>
-      {Object.entries(schema).map(([key, field]) => renderField(key, field))}
+    <div className={styles.formWrapper}>
+      {showToggle && (
+        <div className={styles.modeToggle}>
+          <button
+            type="button"
+            className={
+              mode === 'gui'
+                ? styles.modeButton + ' ' + styles.modeButtonActive
+                : styles.modeButton
+            }
+            onClick={() => setMode('gui')}
+          >
+            GUI
+          </button>
+          <button
+            type="button"
+            className={
+              mode === 'json'
+                ? styles.modeButton + ' ' + styles.modeButtonActive
+                : styles.modeButton
+            }
+            onClick={openJson}
+          >
+            JSON
+          </button>
+        </div>
+      )}
+
+      {mode === 'gui' ? (
+        <div className={styles.formGrid}>
+          {Object.entries(schema).map(([key, field]) => renderField(key, field))}
+        </div>
+      ) : (
+        <div className={styles.jsonEditorWrapper}>
+          <BrowserOnly
+            fallback={<div className={styles.jsonLoading}>Editor loads in the browser…</div>}
+          >
+            {() => (
+              <Suspense
+                fallback={<div className={styles.jsonLoading}>Loading editor…</div>}
+              >
+                <JsonEditor value={jsonText} onChange={handleJsonChange} />
+              </Suspense>
+            )}
+          </BrowserOnly>
+          {jsonError && <div className={styles.jsonError}>{jsonError}</div>}
+        </div>
+      )}
     </div>
   );
 };

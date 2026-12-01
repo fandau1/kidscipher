@@ -3,19 +3,19 @@ import { AffineCipher } from 'kidscipher';
 import { withDefaultEncodeDecode } from '../DynamicForm/DefaultFormOptions';
 import { Schema } from '../DynamicForm/DynamicForm';
 
-// Only multipliers coprime with 26 produce a reversible mapping.
-const VALID_A = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25];
+const DEFAULT_ALPHABET = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+
+function gcd(a: number, b: number): number {
+  return b === 0 ? Math.abs(a) : gcd(b, a % b);
+}
 
 const schema: Schema = {
   constructorOptions: {
     type: 'object',
     fields: {
-      a: {
-        type: 'enum',
-        options: VALID_A.map(String),
-        default: '5',
-      },
-      b: { type: 'number', min: 0, max: 25, default: 8 },
+      a: { type: 'number', default: 5 },
+      b: { type: 'number', default: 8 },
+      alphabet: { type: 'array', default: DEFAULT_ALPHABET },
     },
     default: {},
   },
@@ -44,13 +44,22 @@ export default function AffineDemo() {
     <GenericCipherDemo
       schema={schema}
       createCipherInstance={(options) => {
-        const a = Number(options.a);
-        const b = Number(options.b);
+        const provided = Array.isArray(options.alphabet)
+          ? options.alphabet
+              .map((symbol: unknown) => String(symbol))
+              .filter((symbol: string) => symbol.length > 0)
+          : [];
+        const alphabet = provided.length > 0 ? provided : DEFAULT_ALPHABET;
+        const n = alphabet.length;
 
-        return new AffineCipher(
-          VALID_A.includes(a) ? a : 5,
-          Number.isInteger(b) ? b : 8,
-        );
+        let a = Number(options.a);
+        if (!Number.isInteger(a)) a = 5;
+        a = ((a % n) + n) % n;
+        if (gcd(a, n) !== 1) a = 1;
+
+        const b = Number.isInteger(Number(options.b)) ? Number(options.b) : 8;
+
+        return new AffineCipher(a, b, alphabet);
       }}
     />
   );

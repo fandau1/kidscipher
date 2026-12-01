@@ -15,10 +15,12 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@codemirror/lang-json": "^6.0.2",
     "@docusaurus/core": "3.8.1",
     "@docusaurus/plugin-pwa": "3.8.1",
     "@docusaurus/preset-classic": "3.8.1",
     "@mdx-js/react": "^3.0.0",
+    "@uiw/react-codemirror": "^4.25.14",
     "clsx": "^2.0.0",
     "kidscipher": "file:../",
     "prism-react-renderer": "^2.3.0",

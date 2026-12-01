@@ -44,6 +44,16 @@ Example with `a = 5`, `b = 8`:
 
 To decode, apply the inverse mapping `a⁻¹ · (j - b) mod 26`, where `a⁻¹` is the modular inverse of `a`. In practice you simply look each cipher letter up in the same table in the opposite direction.
 
+## Custom alphabet
+
+The third constructor argument lets you supply your own ordered alphabet as an array of symbols. Positions `i` then refer to that alphabet (of length `n`) instead of `A`–`Z`, and `a` must be coprime with `n`. Without it the English `A`–`Z` alphabet is used.
+
+```ts
+const digits = new AffineCipher(3, 1, ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+```
+
+In the demo below you can edit the whole configuration as a form (**GUI**) or as JSON (**JSON**) using the toggle above the fields.
+
 <AffineDemo />
 
 #### Learn More
